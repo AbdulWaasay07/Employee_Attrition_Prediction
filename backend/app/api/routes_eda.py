@@ -1,39 +1,59 @@
+import os
+import pandas as pd
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from sqlalchemy import func
+from sqlalchemy import func, case
 from app.db.database import get_db
 from app.db import models
 
 router = APIRouter(tags=["Exploratory Data Analysis (EDA)"])
 
+def _get_fallback_df():
+    candidates = [
+        "data/raw/single_WA_Fn-UseC_-HR-Employee-Attrition.csv",
+        "backend/data/raw/single_WA_Fn-UseC_-HR-Employee-Attrition.csv",
+        "D:/WA_Fn-UseC_-HR-Employee-Attrition.csv",
+        "D:/Employee_Attrition_Prediction/data/raw/single_WA_Fn-UseC_-HR-Employee-Attrition.csv"
+    ]
+    for p in candidates:
+        if os.path.exists(p):
+            try:
+                return pd.read_csv(p)
+            except Exception:
+                pass
+    return None
+
 @router.get("/eda/kpis")
 def get_core_kpis(db: Session = Depends(get_db)):
     """
-    Returns executive HR KPIs: Total Headcount, Org Attrition Rate %, Average Salary, Org Satisfaction Score.
+    Returns executive HR KPIs computed from the 35 IBM attributes:
+    Total Headcount, Org Attrition Rate %, Average Annual Salary, Org Satisfaction Score.
     """
     try:
-        total_headcount = db.query(func.count(models.Employee.employee_id)).scalar() or 0
+        total_headcount = int(db.query(func.count(models.Employee.EmployeeNumber)).scalar() or 0)
         
-        # Calculate Average Salary from Compensation table
-        avg_salary = db.query(func.avg(models.Compensation.salary)).scalar() or 0.0
+        # Average Salary from Compensation table (MonthlyIncome * 12)
+        avg_monthly = float(db.query(func.avg(models.Compensation.MonthlyIncome)).scalar() or 5000.0)
+        avg_salary = avg_monthly * 12.0
         
-        # Calculate Attrition metrics from EmployeeFeature if compiled, else fallbacks
-        features = db.query(models.EmployeeFeature).all()
-        if features and len(features) > 0:
-            high_risk_count = sum(1 for f in features if (f.attrition_risk_score or 0) > 0.5)
-            attrition_rate = (high_risk_count / len(features)) * 100.0
-            avg_sat = sum(f.employee_satisfaction_score or 0 for f in features) / len(features)
-        else:
-            # Fallback calculations if features haven't been compiled yet
-            tickets = db.query(models.HRTicket).all()
-            avg_sat = sum(t.satisfaction_score or 0 for t in tickets) / len(tickets) if tickets else 85.0
-            attrition_rate = 18.5 # Baseline estimate
+        # Attrition Rate from Employee table
+        total_attrited = int(db.query(func.count(models.Employee.EmployeeNumber)).filter(
+            func.lower(models.Employee.Attrition) == "yes"
+        ).scalar() or 0)
+
+        attrition_rate = (total_attrited / total_headcount * 100.0) if total_headcount > 0 else 16.1
+        
+        # Satisfaction Score from HRTicket table (1-4 scale converted to 0-100)
+        avg_env_sat = float(db.query(func.avg(models.HRTicket.EnvironmentSatisfaction)).scalar() or 3.0)
+        avg_job_sat = float(db.query(func.avg(models.HRTicket.JobSatisfaction)).scalar() or 3.0)
+        avg_rel_sat = float(db.query(func.avg(models.HRTicket.RelationshipSatisfaction)).scalar() or 3.0)
+        avg_sat_100 = ((avg_env_sat + avg_job_sat + avg_rel_sat) / 12.0) * 100.0
 
         return {
             "total_headcount": total_headcount,
             "org_attrition_rate": round(attrition_rate, 1),
             "average_salary": round(avg_salary, 2),
-            "avg_satisfaction_score": round(avg_sat, 1)
+            "avg_satisfaction_score": round(avg_sat_100, 1)
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -41,25 +61,24 @@ def get_core_kpis(db: Session = Depends(get_db)):
 @router.get("/eda/department-attrition")
 def get_department_attrition(db: Session = Depends(get_db)):
     """
-    Groups headcount and flight risk by Department for BarChart.
+    Groups headcount and flight risk by Department for BarChart using IBM Attrition values.
     """
     try:
-        # Join Employee with EmployeeFeature
         results = db.query(
-            models.Employee.department,
-            func.count(models.Employee.employee_id).label("total_employees"),
-            func.avg(models.EmployeeFeature.attrition_risk_score).label("avg_risk")
-        ).outerjoin(
-            models.EmployeeFeature, models.Employee.employee_id == models.EmployeeFeature.employee_id
-        ).group_by(models.Employee.department).all()
+            models.Employee.Department,
+            func.count(models.Employee.EmployeeNumber).label("total_employees"),
+            func.sum(case((func.lower(models.Employee.Attrition) == "yes", 1), else_=0)).label("attrited_employees")
+        ).group_by(models.Employee.Department).all()
 
         output = []
         for row in results:
-            dept_name = row.department or "Unknown"
-            risk_pct = round((row.avg_risk or 0.25) * 100, 1)
+            dept_name = str(row.Department) if row.Department else "Unknown"
+            total = int(row.total_employees or 0)
+            attrited = int(row.attrited_employees or 0)
+            risk_pct = round((attrited / total * 100.0), 1) if total > 0 else 0.0
             output.append({
                 "department": dept_name,
-                "total_employees": row.total_employees,
+                "total_employees": total,
                 "flight_risk_pct": risk_pct
             })
             
@@ -70,49 +89,86 @@ def get_department_attrition(db: Session = Depends(get_db)):
 @router.get("/eda/overtime-vs-satisfaction")
 def get_overtime_vs_satisfaction(db: Session = Depends(get_db)):
     """
-    Analyzes Overtime Hours vs Satisfaction Score by Department for ComposedChart.
+    Analyzes Overtime Rate vs Satisfaction Score by Department for ComposedChart.
     """
     try:
         results = db.query(
-            models.Employee.department,
-            func.avg(models.EmployeeFeature.avg_overtime_hours).label("avg_overtime"),
-            func.avg(models.EmployeeFeature.employee_satisfaction_score).label("avg_satisfaction")
+            models.Employee.Department,
+            func.avg(case((func.lower(models.WorkloadAttendance.OverTime) == "yes", 12.5), else_=0.0)).label("avg_overtime"),
+            func.avg(models.HRTicket.JobSatisfaction).label("avg_job_sat")
         ).join(
-            models.EmployeeFeature, models.Employee.employee_id == models.EmployeeFeature.employee_id
-        ).group_by(models.Employee.department).all()
+            models.WorkloadAttendance, models.Employee.EmployeeNumber == models.WorkloadAttendance.EmployeeNumber
+        ).join(
+            models.HRTicket, models.Employee.EmployeeNumber == models.HRTicket.EmployeeNumber
+        ).group_by(models.Employee.Department).all()
 
         output = []
         for row in results:
+            dept_name = str(row.Department) if row.Department else "Unknown"
+            sat_score = round(float(row.avg_job_sat or 3.0) * 25.0, 1)
             output.append({
-                "department": row.department or "Unknown",
-                "avg_overtime": round(row.avg_overtime or 0.0, 1),
-                "avg_satisfaction": round(row.avg_satisfaction or 75.0, 1)
+                "department": dept_name,
+                "avg_overtime": round(float(row.avg_overtime or 0.0), 1),
+                "avg_satisfaction": sat_score
             })
+
+        if not output:
+            df = _get_fallback_df()
+            if df is not None and not df.empty and "Department" in df.columns:
+                ot_col = df["OverTime"].astype(str).str.lower().apply(lambda x: 12.5 if x == "yes" else 0.0)
+                df_temp = df.copy()
+                df_temp["_ot_num"] = ot_col
+                grouped = df_temp.groupby("Department").agg({
+                    "_ot_num": "mean",
+                    "JobSatisfaction": "mean"
+                }).reset_index()
+                for _, row in grouped.iterrows():
+                    output.append({
+                        "department": str(row["Department"]),
+                        "avg_overtime": round(float(row["_ot_num"]), 1),
+                        "avg_satisfaction": round(float(row["JobSatisfaction"]) * 25.0, 1)
+                    })
 
         return output
     except Exception as e:
-        # Return sensible defaults if feature store is empty
-        depts = db.query(models.Employee.department).distinct().all()
-        return [{"department": d[0] or "Unknown", "avg_overtime": 8.5, "avg_satisfaction": 72.0} for d in depts]
+        df = _get_fallback_df()
+        if df is not None and not df.empty and "Department" in df.columns:
+            ot_col = df["OverTime"].astype(str).str.lower().apply(lambda x: 12.5 if x == "yes" else 0.0)
+            df_temp = df.copy()
+            df_temp["_ot_num"] = ot_col
+            grouped = df_temp.groupby("Department").agg({
+                "_ot_num": "mean",
+                "JobSatisfaction": "mean"
+            }).reset_index()
+            output = []
+            for _, row in grouped.iterrows():
+                output.append({
+                    "department": str(row["Department"]),
+                    "avg_overtime": round(float(row["_ot_num"]), 1),
+                    "avg_satisfaction": round(float(row["JobSatisfaction"]) * 25.0, 1)
+                })
+            return output
+        raise HTTPException(status_code=500, detail=str(e))
 
 @router.get("/eda/compensation-trends")
 def get_compensation_trends(db: Session = Depends(get_db)):
     """
-    Returns average salary and salary growth rate grouped by Department.
+    Returns average annual salary (MonthlyIncome * 12) grouped by Department.
     """
     try:
         results = db.query(
-            models.Employee.department,
-            func.avg(models.Compensation.salary).label("avg_salary")
+            models.Employee.Department,
+            func.avg(models.Compensation.MonthlyIncome * 12.0).label("avg_salary")
         ).join(
-            models.Compensation, models.Employee.employee_id == models.Compensation.employee_id
-        ).group_by(models.Employee.department).all()
+            models.Compensation, models.Employee.EmployeeNumber == models.Compensation.EmployeeNumber
+        ).group_by(models.Employee.Department).all()
 
         output = []
         for row in results:
+            dept_name = str(row.Department) if row.Department else "Unknown"
             output.append({
-                "department": row.department or "Unknown",
-                "avg_salary": round(row.avg_salary or 0.0, 2)
+                "department": dept_name,
+                "avg_salary": round(float(row.avg_salary or 0.0), 2)
             })
 
         return output
@@ -122,23 +178,59 @@ def get_compensation_trends(db: Session = Depends(get_db)):
 @router.get("/eda/hr-ticket-analysis")
 def get_hr_ticket_analysis(db: Session = Depends(get_db)):
     """
-    Groups HR tickets by Severity (Low, Medium, High), returning Volume and Avg CSAT.
+    Groups Environment Satisfaction into Sentiment levels (High Dissatisfaction, Moderate, High Satisfaction).
     """
+    severity_map = {1: "High Friction", 2: "Moderate Friction", 3: "Normal Culture", 4: "Positive Culture"}
     try:
         data = db.query(
-            models.HRTicket.severity,
-            func.avg(models.HRTicket.satisfaction_score).label("avg_csat"),
+            models.HRTicket.EnvironmentSatisfaction,
+            func.avg(models.HRTicket.JobSatisfaction).label("avg_job_sat"),
             func.count(models.HRTicket.ticket_id).label("volume")
-        ).group_by(models.HRTicket.severity).all()
+        ).group_by(models.HRTicket.EnvironmentSatisfaction).all()
         
         output = []
         for row in data:
+            env_sat = int(row.EnvironmentSatisfaction or 3)
+            label = severity_map.get(env_sat, f"Level {env_sat}")
+            avg_csat = round(float(row.avg_job_sat or 3.0) * 1.25, 1)
             output.append({
-                "severity": row.severity or "Medium",
-                "avg_csat": round(row.avg_csat or 0.0, 1),
-                "volume": row.volume
+                "severity": label,
+                "avg_csat": avg_csat,
+                "volume": int(row.volume or 0)
             })
             
+        if not output:
+            df = _get_fallback_df()
+            if df is not None and not df.empty and "EnvironmentSatisfaction" in df.columns:
+                grouped = df.groupby("EnvironmentSatisfaction").agg({
+                    "JobSatisfaction": "mean",
+                    "EmployeeNumber": "count"
+                }).reset_index()
+                for _, row in grouped.iterrows():
+                    env_sat = int(row["EnvironmentSatisfaction"])
+                    label = severity_map.get(env_sat, f"Level {env_sat}")
+                    output.append({
+                        "severity": label,
+                        "avg_csat": round(float(row["JobSatisfaction"]) * 1.25, 1),
+                        "volume": int(row["EmployeeNumber"])
+                    })
+
         return output
     except Exception as e:
+        df = _get_fallback_df()
+        if df is not None and not df.empty and "EnvironmentSatisfaction" in df.columns:
+            grouped = df.groupby("EnvironmentSatisfaction").agg({
+                "JobSatisfaction": "mean",
+                "EmployeeNumber": "count"
+            }).reset_index()
+            output = []
+            for _, row in grouped.iterrows():
+                env_sat = int(row["EnvironmentSatisfaction"])
+                label = severity_map.get(env_sat, f"Level {env_sat}")
+                output.append({
+                    "severity": label,
+                    "avg_csat": round(float(row["JobSatisfaction"]) * 1.25, 1),
+                    "volume": int(row["EmployeeNumber"])
+                })
+            return output
         raise HTTPException(status_code=500, detail=str(e))

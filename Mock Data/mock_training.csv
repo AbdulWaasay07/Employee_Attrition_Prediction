@@ -1,304 +1,1471 @@
-event_id,employee_id,training_name,event_date,completed,score
-be0c1b18-bafb-4fd5-be78-4b30fd6704ae,EMP001,Leadership Skills,2026-07-23,True,89
-f14ffbf2-5c9c-4c43-b2d0-fce2793387b2,EMP001,Security Awareness,2026-06-06,True,100
-902484b5-ced3-441f-bc68-b1b410d18371,EMP002,Advanced Python,2026-05-24,True,73
-453f6af9-bdcc-49d7-bffc-4d03d586fc36,EMP002,Security Awareness,2026-03-28,False,55
-a9d2c94f-dcbe-4bac-b64a-e81efb1df760,EMP002,Leadership Skills,2026-04-13,True,75
-787ebbb2-6156-4146-8f98-a1af128ed054,EMP003,Security Awareness,2026-06-04,True,51
-19ea98b3-9a54-4657-b3a7-557fb8093dc4,EMP003,Advanced Python,2026-05-28,False,68
-64fe878c-7b3d-4ac5-905c-b23854d30d40,EMP004,Project Management,2026-06-12,True,80
-98ea8613-b8b8-4234-aabb-5c664ee3f914,EMP004,Security Awareness,2026-07-01,True,84
-8ffbec9c-b1d6-4c6c-800a-a2cfdb9bd4c3,EMP005,Compliance 101,2026-03-15,True,82
-41eda8a9-93f7-435e-98df-9310ca71afa0,EMP005,Project Management,2026-04-18,True,92
-25e98e2d-47e2-43ce-a5cd-986a35bee23a,EMP006,Advanced Python,2026-08-02,False,69
-b5211dea-031e-4a9f-ad55-2b93e6c40091,EMP006,Security Awareness,2026-06-28,False,64
-9ff2e265-f30a-43d1-877a-87fa31f5f99c,EMP006,Leadership Skills,2026-07-14,False,52
-348eb665-e57e-4f27-af44-389cd4b6cd11,EMP007,Compliance 101,2026-03-10,True,85
-05906192-044d-4998-84e5-8fdbd0af3a20,EMP007,Security Awareness,2026-07-03,True,99
-c7a82f29-f91b-431c-bca9-da25155ad85c,EMP008,Advanced Python,2026-06-26,True,98
-e1436f1f-a19e-4e06-9975-879fe45c97ed,EMP009,Security Awareness,2026-05-20,False,56
-fd13e209-6499-43f8-ad84-abe54bcebfd6,EMP009,Project Management,2026-06-04,True,74
-f932130a-75a7-4dbe-a239-85284e165395,EMP009,Advanced Python,2026-03-05,True,69
-2e4a5a9d-795d-410e-bb96-d416edeabdc2,EMP010,Security Awareness,2026-02-25,True,87
-c44deb89-07f5-4ebf-91c5-0f5ae0e6aa77,EMP010,Project Management,2026-07-05,True,80
-cce51f48-101d-4740-abe0-cbc31c12dd00,EMP011,Project Management,2026-03-31,True,97
-e300c7ef-2ad2-4d52-abdd-91d89fcc014f,EMP011,Leadership Skills,2026-04-09,True,98
-80544bab-b5f6-42d3-a48c-cc102bf9bc58,EMP012,Project Management,2026-07-29,False,63
-a3766d08-b403-49d3-9e6e-9257775e759c,EMP012,Security Awareness,2026-07-21,True,50
-6dd3aed6-3ad0-4d01-a221-f8ff10f77222,EMP012,Leadership Skills,2026-07-02,True,69
-c67dee3b-88f6-4ea8-b302-44515066bcac,EMP013,Advanced Python,2026-04-30,True,82
-0a6ab505-edd4-4790-9227-5d5d6cd8fdad,EMP013,Project Management,2026-04-24,True,92
-245e7944-346d-42e9-ac3d-fc07d18bd324,EMP013,Leadership Skills,2026-06-30,True,94
-39d09e43-953b-4cc9-8dd4-6745e364577a,EMP014,Security Awareness,2026-03-30,True,81
-39684960-5e45-4fcd-a672-0068a6c7452c,EMP015,Advanced Python,2026-06-08,True,67
-afff707a-c5eb-44fe-9cec-5d85f89e5ec5,EMP016,Security Awareness,2026-06-19,True,83
-1beed22a-630a-498a-8062-ee83eea4f746,EMP016,Leadership Skills,2026-05-29,True,99
-5e046a00-b94a-4b8c-ac85-d6346b6069d0,EMP017,Compliance 101,2026-02-15,True,85
-02553dcd-3067-4441-9320-08a6cf74666f,EMP017,Security Awareness,2026-06-26,True,82
-a7fe6796-06b0-4aa9-b95c-913f038428e8,EMP017,Advanced Python,2026-07-02,True,94
-d9c68aea-3772-4edb-9321-facf28e495b2,EMP018,Advanced Python,2026-04-14,False,58
-bc48031f-f116-4e81-8bb9-e9c225569eb0,EMP018,Security Awareness,2026-08-01,False,56
-d133787d-7d07-43d4-ab70-bd00adb336cd,EMP019,Project Management,2026-05-09,True,82
-e90c4759-8110-476a-a420-67a1c48f921b,EMP019,Advanced Python,2026-06-20,True,93
-47b92889-fa86-410f-b4d1-5a555b7dba32,EMP020,Security Awareness,2026-03-31,True,96
-2cc8608b-cfb2-4aac-b5e7-9ab2d8380bf0,EMP020,Advanced Python,2026-02-14,True,92
-fa12a609-0b75-40bd-af92-0ecfb03eba27,EMP020,Project Management,2026-03-11,True,97
-c482b535-b89d-4f21-9e6b-45f810b050a5,EMP021,Leadership Skills,2026-06-06,False,66
-61505ab3-2508-4814-8ac1-ce284b789b3b,EMP022,Advanced Python,2026-05-10,True,65
-fc6afe66-577f-4709-a447-fad694769967,EMP023,Project Management,2026-04-08,True,88
-b069d2b8-c115-4510-98ee-69afcb20cb44,EMP023,Compliance 101,2026-04-21,True,94
-37506a39-c06b-4739-9224-52afa7dcb17e,EMP024,Compliance 101,2026-07-30,True,59
-a8822f2a-8c0a-4b03-85c3-1b6870a7ae00,EMP024,Advanced Python,2026-03-03,False,62
-983a1a5a-8625-4f59-b532-bc28055304fb,EMP024,Project Management,2026-05-10,False,74
-a8078e3d-afec-4abc-8303-959d792da11e,EMP025,Leadership Skills,2026-05-08,True,95
-93269526-f5a0-42a3-b163-34bd90d40b48,EMP026,Compliance 101,2026-03-17,True,86
-eef37333-7000-41c7-8e80-4709d0579465,EMP026,Advanced Python,2026-07-17,True,85
-4cac06c5-6de0-40c4-9537-6439adb20710,EMP027,Compliance 101,2026-03-04,True,50
-677cdcc4-449b-4b0a-9796-46fa2c68c4d9,EMP028,Compliance 101,2026-07-21,True,95
-ddcdb9e1-e051-4d90-bd7f-8fe48e536295,EMP028,Advanced Python,2026-04-15,True,94
-2e48c729-e04a-4d08-9733-ff903cb76cba,EMP028,Leadership Skills,2026-04-07,True,93
-d7347378-dd93-4400-8c36-37506bc7d5b0,EMP029,Leadership Skills,2026-06-17,True,94
-c74fd26b-ac7b-41f6-b572-6f5886e3317d,EMP029,Advanced Python,2026-03-31,True,93
-e3178f9f-d8c1-46d3-a4ef-8cdc2acfd9a8,EMP029,Compliance 101,2026-06-20,True,91
-f8185fc5-1300-49b2-8afc-988a96e99b47,EMP030,Leadership Skills,2026-06-22,True,63
-bb5808df-fa18-4726-96c8-10a56105843f,EMP031,Security Awareness,2026-04-05,True,88
-5d96b8eb-4f91-47e7-9002-8a1e40d807ee,EMP031,Project Management,2026-03-22,True,84
-0f14a1d7-c973-4d75-a622-3defce8fc2d9,EMP032,Security Awareness,2026-04-30,True,100
-15fc8f7f-b337-48d6-a24b-db3215856ac0,EMP033,Project Management,2026-02-16,True,75
-a65b7ec2-d1b5-4d60-b026-57af13fced76,EMP034,Advanced Python,2026-04-18,True,91
-9b6d83eb-05be-4b31-856e-3ba32c3c6192,EMP035,Project Management,2026-06-30,True,89
-0786c3ea-3ebe-422b-86b7-e84dc23568ee,EMP035,Advanced Python,2026-04-21,True,98
-018d1091-1f18-410f-82cb-cb04175581fe,EMP036,Compliance 101,2026-03-09,False,71
-3ad8be0b-51e6-49d8-a9e7-53c8db9c867c,EMP037,Compliance 101,2026-02-23,True,100
-0ce4935b-9f1d-45ea-a6fb-a842830651fd,EMP037,Advanced Python,2026-07-13,True,83
-60e4bfd4-e7ba-464a-8d4d-507d4dc5ca26,EMP037,Project Management,2026-06-27,True,100
-dcada3c3-f4c7-4cc9-8be0-013b1061cbde,EMP038,Leadership Skills,2026-05-19,True,82
-e647a131-a73e-49f6-b13b-29afc3475f3e,EMP038,Compliance 101,2026-02-27,True,98
-d8369678-26bb-4f78-ac65-f95c5f3c0ea8,EMP038,Security Awareness,2026-04-03,True,85
-091ff8ed-078b-425a-813e-26916d47ad61,EMP039,Leadership Skills,2026-03-11,False,50
-6ae2a447-505a-4c57-af40-da340ff1593f,EMP039,Project Management,2026-03-26,False,66
-01620376-0af4-40e9-910b-db8d89589657,EMP040,Compliance 101,2026-07-26,True,86
-7e897c88-a1d1-4c01-8a4c-34717093b90c,EMP040,Leadership Skills,2026-05-21,True,97
-c3ee02c9-07c7-4bcb-81ad-7c31b1ade920,EMP040,Security Awareness,2026-02-19,True,94
-91f94547-993c-490d-935a-779b098f23b6,EMP041,Advanced Python,2026-04-19,True,83
-219fc414-a9f5-4d73-a525-a61850a72421,EMP041,Security Awareness,2026-02-23,True,82
-50888826-b570-4bbe-83ea-937620dbf0f5,EMP042,Advanced Python,2026-05-02,False,52
-8dfcc2ad-bee7-412d-a94c-94c47602249e,EMP042,Security Awareness,2026-03-06,False,69
-6aa5e263-762c-4040-a592-4f80faa054ac,EMP043,Leadership Skills,2026-03-05,True,98
-44c54bd2-f01d-4829-a058-974ff477faef,EMP043,Compliance 101,2026-05-03,True,86
-831c7ee0-dbd4-4656-8cdc-6784c729aefe,EMP044,Compliance 101,2026-03-13,False,56
-a124a7ba-f475-4649-85db-52eb97372881,EMP045,Project Management,2026-06-26,False,53
-2a88622a-c3d2-4b9f-b733-c9da1a59c484,EMP046,Compliance 101,2026-04-24,True,83
-863359c1-7c22-4e04-bf86-3282644daa4f,EMP046,Leadership Skills,2026-02-21,True,89
-874fb934-61fd-4178-811d-e042f34ba1ff,EMP047,Leadership Skills,2026-06-01,False,57
-e67f8dbd-9de5-4ce1-b468-789a5d7f7e5c,EMP048,Compliance 101,2026-04-13,False,68
-5eb4a2d5-c15d-4891-9e18-4ce4005e2329,EMP048,Project Management,2026-07-13,True,67
-0e8675b1-c14a-4f0f-998b-c9abb990c17b,EMP049,Security Awareness,2026-06-24,True,90
-504bd6f3-534f-4d5d-bff7-8a4f353576b2,EMP050,Advanced Python,2026-06-03,True,85
-9f4a1cdb-1676-47a2-b506-36afcb9d48e5,EMP051,Advanced Python,2026-03-31,True,51
-c6a72de4-1a18-45d8-9e58-cd615526a4ab,EMP051,Project Management,2026-07-07,False,75
-39e3675e-b8a5-4b49-8127-eee0fd0e166b,EMP051,Compliance 101,2026-05-02,True,66
-2a9467ad-d5af-423b-9dbe-929bb67de9b2,EMP052,Compliance 101,2026-03-04,True,84
-ec4cea52-d198-4fd5-8c23-3af62a4116fa,EMP052,Security Awareness,2026-06-15,True,95
-2674e82c-1dab-4593-a623-9065816abd29,EMP053,Advanced Python,2026-04-18,True,91
-476b997a-4200-42c3-b74a-658baaf7ea76,EMP054,Project Management,2026-03-21,True,53
-3207dc4c-fa3d-453d-911a-293a733be9a7,EMP055,Project Management,2026-04-12,True,90
-739b6965-ce00-48ef-bee8-bc76c40e121d,EMP055,Leadership Skills,2026-04-05,True,100
-c737dcbe-323a-421f-84b9-2745b66bb736,EMP055,Compliance 101,2026-02-28,True,81
-a178a2a3-8aeb-4521-822d-daff14a636d9,EMP056,Advanced Python,2026-06-30,True,99
-f918f348-a704-4ae6-a413-fa56bdb22e1a,EMP057,Project Management,2026-02-24,True,54
-cd6d9b32-a385-4409-89e9-370698c94da2,EMP057,Compliance 101,2026-08-01,False,59
-0600a922-b9a6-421c-8395-0feedfa52b05,EMP057,Leadership Skills,2026-07-31,False,52
-546e331c-8c18-4a26-b174-b599204a71c9,EMP058,Leadership Skills,2026-07-15,True,86
-151af400-eb89-45b5-aefd-8a908d8e71d2,EMP059,Leadership Skills,2026-08-02,True,88
-0afa7540-3717-4f2e-a537-7fbc38784376,EMP059,Advanced Python,2026-04-22,True,89
-7fc8e557-f6c8-49c4-b5c4-f7ceeac20c0b,EMP059,Compliance 101,2026-03-07,True,93
-d3dd310d-7786-4791-b12a-e4f6e84199d2,EMP060,Security Awareness,2026-06-09,False,56
-a689ee8c-7f26-454e-9cc6-b080357a53bb,EMP060,Project Management,2026-02-16,True,61
-99074972-8166-455e-a4af-95d6ef073c68,EMP061,Leadership Skills,2026-06-02,True,94
-c8252c8c-f621-4592-af15-09f101496955,EMP062,Compliance 101,2026-05-21,True,87
-2920ffcc-99d8-4814-a324-4b872cd47a3c,EMP062,Advanced Python,2026-07-30,True,88
-db46cd37-1d79-4ef5-824a-8ac974fd998b,EMP062,Project Management,2026-06-12,True,87
-5c3efbb2-f9f6-44c4-8fe2-fec5c2f82e46,EMP063,Advanced Python,2026-06-09,True,69
-75882482-178d-47de-9995-db583413a3b7,EMP063,Leadership Skills,2026-05-24,True,57
-5af6b4f5-eec2-455a-8b75-ac856af074eb,EMP063,Compliance 101,2026-07-12,False,67
-a786cb06-8287-4623-bc0d-16b913ed5b59,EMP064,Advanced Python,2026-07-24,True,99
-c5e3e29f-2b95-46b8-b2ea-ec10ae2c6b03,EMP065,Security Awareness,2026-06-07,True,82
-3a0ea858-787e-4c9f-b0aa-4932b3db3d16,EMP066,Advanced Python,2026-05-22,True,50
-3d6b6ed3-b9d3-4704-bd8c-7940e0ecfcc0,EMP066,Compliance 101,2026-07-25,True,58
-5e233d83-da65-4f9c-b1b8-f22ddceadf88,EMP066,Leadership Skills,2026-06-09,False,67
-139523b4-9131-4b01-85d3-f11c615dc6c3,EMP067,Leadership Skills,2026-05-26,True,89
-4900762a-f44c-4a12-b8e9-565fe6fa44de,EMP067,Security Awareness,2026-04-04,True,81
-a816fefe-f2cc-4328-8e96-21fb8792b255,EMP067,Advanced Python,2026-04-11,True,94
-ff729488-13aa-4ba5-a838-c16862aab105,EMP068,Project Management,2026-06-11,True,96
-08eeb41f-32d9-435e-bb8e-6662b90ffbc5,EMP068,Advanced Python,2026-07-10,True,99
-15fc8657-5d31-4202-b8c3-a66fe505ce68,EMP068,Leadership Skills,2026-06-21,True,92
-b700e810-4f25-40ae-8951-7a452046eb4f,EMP069,Security Awareness,2026-04-27,True,61
-2119c91b-9cc5-41c9-aaeb-ec57b263248d,EMP069,Project Management,2026-05-27,True,68
-dd4a6cdf-64a0-4582-ba74-a744b49f2556,EMP069,Leadership Skills,2026-02-21,False,62
-68490248-8642-4866-b977-913eef00824b,EMP070,Leadership Skills,2026-04-15,True,89
-e4ee1f0c-8df9-4709-bae9-0af81646e900,EMP070,Compliance 101,2026-05-08,True,100
-31deca2d-5f76-4a8e-b4c1-2e5da9b7f3cd,EMP071,Leadership Skills,2026-04-03,True,82
-d16e0c0c-4308-40ca-9f42-0fbe1004282d,EMP071,Compliance 101,2026-04-12,True,92
-ca3ad5a7-9f58-436b-a665-f2f6c0e90c14,EMP072,Advanced Python,2026-04-04,True,59
-a8071495-8507-4dbb-aa8d-2f945d78abf5,EMP072,Project Management,2026-07-24,False,71
-5dd3d4d7-925c-48a7-b1b9-35439254efe3,EMP072,Compliance 101,2026-02-20,True,65
-244be101-cdf0-4544-9ffe-f39af8629892,EMP073,Project Management,2026-03-28,True,90
-b276081f-65bf-415c-ade1-c3b04eecd342,EMP073,Advanced Python,2026-03-08,True,89
-6439787d-d70d-42e3-9654-b3d01d906478,EMP073,Leadership Skills,2026-04-21,True,82
-05183dd1-5771-4fcb-a995-7e33664f744c,EMP074,Security Awareness,2026-05-11,True,91
-476103f6-ef18-4d46-aa50-d9654a3b4625,EMP075,Project Management,2026-06-25,False,69
-9a46668d-46fc-42c5-84c6-cc6d2d214e94,EMP075,Advanced Python,2026-03-28,False,58
-e3d0c45a-7a8f-4654-aecb-ec741a35a457,EMP076,Security Awareness,2026-04-28,True,95
-3ccd1001-f6f4-4bce-9ec2-79c295fa1092,EMP076,Compliance 101,2026-04-11,True,82
-fe550ede-e26a-4c0c-9abe-71162b172d2f,EMP076,Project Management,2026-04-12,True,92
-dc2a212f-9fc8-4418-9ab8-a3400a7f50c3,EMP077,Security Awareness,2026-03-23,True,96
-642b44f2-c373-4110-9d36-4bac52a9e83a,EMP078,Project Management,2026-02-26,True,55
-3f7438f9-4774-49f8-8ebe-b8e0ab26e8bb,EMP078,Leadership Skills,2026-07-20,False,56
-1c5db509-1238-4121-8e79-eb5eb01d17c6,EMP079,Advanced Python,2026-06-18,True,94
-a109e9be-7789-4c7b-8f2a-def134de2a74,EMP079,Security Awareness,2026-03-20,True,97
-ad67c4c4-d490-4b20-9f71-ccf647692a9c,EMP080,Security Awareness,2026-06-18,True,88
-2922a529-a300-40aa-80c0-9d86bf30bea5,EMP081,Leadership Skills,2026-03-03,True,63
-4daf0b8a-2065-47b0-8433-237ca53e8cc7,EMP081,Advanced Python,2026-04-22,True,71
-8382285c-3dda-4545-8b64-a275d250df12,EMP081,Project Management,2026-03-16,True,72
-e5eade58-d549-46fa-bb59-26ce31ecb355,EMP082,Compliance 101,2026-06-24,False,54
-10499049-49c8-495b-a204-80e9e618e272,EMP082,Security Awareness,2026-07-23,True,65
-110f0f3f-ba6d-41a2-88b7-1d6732744c95,EMP083,Security Awareness,2026-06-05,False,64
-154977fc-ff2e-41a7-9c95-80db52de8dce,EMP083,Compliance 101,2026-04-04,True,53
-29b1f2d3-77cb-4af4-9ce6-ab6e8a193578,EMP084,Advanced Python,2026-05-06,False,72
-51b1d0e9-0ded-48e8-9bd8-52a5a6f56489,EMP084,Project Management,2026-02-20,False,51
-431abdb8-fcb9-43b0-aeb5-0171e5df56b3,EMP084,Compliance 101,2026-06-04,True,51
-c228bc1f-2c96-4533-be4c-55ebe668d727,EMP085,Project Management,2026-03-30,True,100
-aaeecb6d-eb99-47cf-b560-04c82d3a0122,EMP085,Security Awareness,2026-03-20,True,94
-8350242b-3eee-4950-9411-11344a92f6be,EMP085,Compliance 101,2026-03-03,True,81
-680788e7-ee3a-4af7-b3c5-4a220ad67f0d,EMP086,Project Management,2026-04-30,True,84
-fd78be97-d72a-419e-b137-432ed00eac09,EMP086,Compliance 101,2026-04-06,True,98
-a891eb0e-3ecb-4ed7-b7bb-d0effacfd620,EMP086,Leadership Skills,2026-02-20,True,88
-b9e363ee-3bda-40cc-8a18-633e0f77e981,EMP087,Leadership Skills,2026-07-10,False,50
-12928347-2692-45ed-b56b-ef9b331ac7be,EMP087,Security Awareness,2026-04-08,True,58
-3a7c0e53-dbf2-48fb-b2ad-f1d29166bdb0,EMP088,Leadership Skills,2026-05-16,True,97
-7d613ead-5abb-49bd-a289-bf6522bf3952,EMP088,Security Awareness,2026-03-09,True,96
-8e541a84-0b93-4206-b626-93925491cab9,EMP089,Security Awareness,2026-06-03,True,80
-cd8a324e-63bf-4f87-9380-bfd80c39c61a,EMP089,Compliance 101,2026-05-13,True,99
-2594dd22-3df8-4c08-a3e0-570a96e3ee6e,EMP090,Security Awareness,2026-02-24,True,74
-c2960414-869b-4371-b649-6aff2c77dd04,EMP090,Leadership Skills,2026-04-23,True,72
-f6f1371b-0e6c-4247-aca5-a53192c7e087,EMP090,Advanced Python,2026-05-01,False,73
-79c53f92-b39e-4651-901c-1ca0e6fc0186,EMP091,Advanced Python,2026-02-23,True,94
-b8f48b87-37cb-48c9-a364-fcd1d461152e,EMP091,Security Awareness,2026-04-30,True,87
-d6f45b14-899e-4283-980a-e734cb4c5354,EMP091,Project Management,2026-05-17,True,89
-745d6f8e-ec7f-43b3-b537-0370d3a6ba06,EMP092,Security Awareness,2026-05-26,True,75
-55e9216b-d6ea-4d5f-9083-a062c79a424d,EMP092,Leadership Skills,2026-07-15,False,66
-f6ac7955-bc65-43b8-9791-a947379e1d73,EMP093,Leadership Skills,2026-02-24,True,50
-7954bf1a-59c8-44cd-869e-098fa891d3d8,EMP093,Advanced Python,2026-05-29,True,60
-27024151-07cc-42a4-a0d1-7ac8af12bd79,EMP093,Security Awareness,2026-03-15,True,74
-a37640cb-c4d5-4155-8727-0a865cf17f0e,EMP094,Project Management,2026-04-29,True,88
-cd91bd7e-094b-46eb-90c1-d21e457110b0,EMP095,Security Awareness,2026-07-29,True,98
-6c95959c-de1c-48bc-8855-9d9a0035b42c,EMP095,Project Management,2026-06-19,True,96
-52f05f7d-9f04-4d6e-a064-ef07e2460b81,EMP096,Advanced Python,2026-07-14,True,62
-b1fb9e38-49a7-4312-a7d6-efb95a35d68c,EMP096,Project Management,2026-07-05,True,55
-a1c1c8a6-73cc-4799-9984-9a2f62002722,EMP096,Leadership Skills,2026-05-15,False,71
-321b13eb-95f5-4c27-91bf-ad6105189568,EMP097,Compliance 101,2026-06-29,True,89
-04684641-ab3f-4a86-a543-b3a0035f1cc7,EMP097,Advanced Python,2026-04-28,True,81
-017f8508-dcec-4e14-b155-0bbfd7bc43af,EMP098,Project Management,2026-05-13,True,86
-68059b4a-1fb6-46ad-baa5-392882d7ce19,EMP098,Advanced Python,2026-04-02,True,98
-5c03807e-86af-42a6-96dd-75ba19a74f0f,EMP099,Leadership Skills,2026-04-20,False,67
-3ca6ade0-c732-4344-b775-9860c4dbfdcd,EMP099,Project Management,2026-04-25,False,64
-12d9d635-2eaf-4e02-b0d0-ad1b942ea593,EMP100,Project Management,2026-05-16,True,93
-38396723-bce0-46fe-97cc-c95e5179360e,EMP100,Security Awareness,2026-05-28,True,97
-8a3af7b0-62a6-4670-8d71-0bc709b4895b,EMP100,Leadership Skills,2026-03-01,True,82
-5a44db4f-a5fe-4d28-b5a4-78261c2cb9e9,EMP101,Advanced Python,2026-03-15,True,99
-9ea01d43-f26a-44ec-adb6-414fc706a484,EMP101,Leadership Skills,2026-03-18,True,95
-c2acc2ff-efb2-4e66-bb28-f4ef5c2f3825,EMP102,Security Awareness,2026-03-20,False,58
-52e769a6-1fc2-4639-9a6a-8a0c90d33ac6,EMP102,Leadership Skills,2026-03-14,False,61
-46f093dd-e1cc-46b2-a1fb-07091ec09f7b,EMP102,Project Management,2026-03-23,True,53
-0f04f681-0308-4ad4-995a-5f4b201474d5,EMP103,Advanced Python,2026-04-12,True,92
-13a81f96-4646-4355-99f8-a827cb17ebb5,EMP104,Project Management,2026-03-04,True,97
-b8e8d022-aa9d-4151-911e-35a0a8cc33ea,EMP105,Security Awareness,2026-06-24,True,51
-f6b0578c-19a4-4dd6-abca-f97ae025c597,EMP105,Advanced Python,2026-03-12,True,75
-0719df9d-cf4d-4b9f-81f1-e967732a404f,EMP106,Leadership Skills,2026-05-30,True,92
-3eb441b7-a0cb-44cd-83ee-dd75b9e48545,EMP106,Project Management,2026-04-02,True,84
-a4cdf096-361b-4fb6-9c7c-e61585de2ddc,EMP106,Advanced Python,2026-07-01,True,93
-6a13f2c9-de9f-460b-8b78-ea68c3cd8bc4,EMP107,Leadership Skills,2026-04-08,True,87
-1ef4c1f5-9ae8-4858-8235-70e4fddf0ceb,EMP107,Compliance 101,2026-06-01,True,89
-69e34f98-e4ba-42cd-96b3-c0993da4994d,EMP107,Security Awareness,2026-02-14,True,81
-9e29adbf-8977-4da8-814e-d27e29206952,EMP108,Security Awareness,2026-02-23,True,51
-e91179d4-2345-48c8-a8bb-9304d81792f2,EMP108,Project Management,2026-04-22,False,74
-3e710376-6b35-477d-b119-47550e4c586e,EMP109,Project Management,2026-05-31,True,88
-eaca871b-3101-4e7b-9dc3-7f237cc7042d,EMP110,Leadership Skills,2026-04-09,True,50
-e30aaa0d-3696-4ce4-953f-ad4430ad28ba,EMP110,Advanced Python,2026-02-20,False,72
-9cb3b4be-1d12-4637-8511-bb22bf4321ef,EMP110,Project Management,2026-07-29,True,56
-8b6367e6-e70f-461a-9e23-3603cc0d6873,EMP111,Compliance 101,2026-03-25,True,71
-8ddb9e31-cb43-4f7c-8105-9d74d8662620,EMP112,Project Management,2026-05-19,True,96
-7aaa2782-0092-4616-b228-7c540809ef1f,EMP112,Security Awareness,2026-05-15,True,89
-27650565-b698-4563-86ac-2254d9d6239d,EMP112,Leadership Skills,2026-02-18,True,90
-2655ca0a-6966-4417-8c87-97a3ab1e262f,EMP113,Project Management,2026-03-05,True,98
-c3a8f07f-674c-4d31-ae85-0b60733dd857,EMP113,Advanced Python,2026-03-07,True,96
-9fedbb9c-a746-4ed1-857d-d310a6fdcaea,EMP113,Security Awareness,2026-04-30,True,82
-d2d56321-5f3d-4bbe-8b24-bd9719a07830,EMP114,Compliance 101,2026-03-01,True,58
-1c910649-3b8f-47bd-9325-c47c855590dc,EMP115,Compliance 101,2026-07-17,True,98
-05365084-b219-41bf-950a-b8543576ab6e,EMP115,Project Management,2026-07-12,True,87
-27b988f8-73ec-4906-ad39-c1a690a9b6a1,EMP116,Advanced Python,2026-05-07,True,98
-c5c5800b-3fe2-42b4-ad37-ce336fdf4b3e,EMP116,Compliance 101,2026-07-31,True,91
-1a8de144-64bb-45ba-aff5-ad18dd830204,EMP117,Advanced Python,2026-03-28,True,63
-12d2f38d-f4a1-46b7-a3d4-c447505a2134,EMP118,Security Awareness,2026-06-07,False,58
-5025bc0b-ab24-412b-ae45-cc0162d6d13f,EMP118,Advanced Python,2026-03-07,True,69
-89ad1c4b-2104-4f56-b1d8-0ae876af7978,EMP119,Security Awareness,2026-04-20,True,82
-da9692b7-86a6-4671-a547-07561b6272ca,EMP119,Leadership Skills,2026-02-15,True,86
-435b98b6-3d95-4b2e-b94e-930d4d25c040,EMP119,Advanced Python,2026-04-08,True,89
-eeeb99e9-06e0-40a8-ad5b-fd4f4e8d9bec,EMP120,Security Awareness,2026-04-09,False,62
-7e01b809-c82e-41f5-9529-81bea5c2b051,EMP121,Project Management,2026-07-13,True,96
-d70f21dc-a439-4094-8b16-935a7be136c8,EMP121,Leadership Skills,2026-02-22,True,81
-7b03b550-c268-40a4-87a6-b995b4ecd876,EMP121,Compliance 101,2026-02-13,True,90
-019854a9-779c-4d51-8c56-33701d53f86c,EMP122,Compliance 101,2026-07-03,True,94
-ddabab34-d43f-4c21-b480-40eb556911cf,EMP123,Project Management,2026-03-13,False,64
-b4afbe0e-6e35-4580-83ba-caa700afd2c9,EMP123,Compliance 101,2026-02-15,False,73
-aa28dfb0-bf39-40d8-b19f-b0a61ad38253,EMP123,Leadership Skills,2026-03-09,True,60
-c31b5430-d9a8-40e5-a93e-3f72e9b2716d,EMP124,Security Awareness,2026-05-03,True,97
-7eaeda55-9780-4086-a2f6-06740d819b17,EMP125,Compliance 101,2026-06-30,True,83
-9d5a549d-5dcc-476c-a731-113471456def,EMP125,Security Awareness,2026-07-13,True,82
-37be8331-536a-4da6-8bd2-d0a2141899ca,EMP126,Compliance 101,2026-05-19,False,53
-699e5643-448f-4b75-a118-49f2c9778287,EMP126,Project Management,2026-02-28,False,55
-c6f8d40d-9ec9-4075-a749-d983b64699e6,EMP126,Advanced Python,2026-05-28,True,50
-60bfa011-370b-433e-b177-4275767d8b5d,EMP127,Advanced Python,2026-05-14,True,88
-df54ae1f-1f96-4379-b9e4-4a3f389fd272,EMP127,Leadership Skills,2026-05-30,True,93
-2e2f7fc6-3fed-44e7-9493-42fd5606138f,EMP127,Compliance 101,2026-04-30,True,95
-6e993045-b555-4b10-9e7b-a29332156574,EMP128,Security Awareness,2026-02-23,True,98
-c9e8240a-7434-4072-a893-9b9cb1bb5015,EMP129,Security Awareness,2026-05-02,False,68
-72ef63e3-1c49-4ed7-ad18-084990550634,EMP129,Project Management,2026-04-19,True,50
-afc808ad-25bc-4538-be14-211b0ee67e2c,EMP130,Advanced Python,2026-06-13,False,69
-b641f53f-990a-4d20-98dd-2b0a9e473c25,EMP131,Advanced Python,2026-03-21,True,82
-cd8ac508-5a36-4817-a3cc-2aaf59d43ff2,EMP131,Compliance 101,2026-05-20,True,94
-2c1fb429-e291-4da4-b4fc-813669732a86,EMP132,Leadership Skills,2026-05-11,True,67
-ab7836d1-41ce-4731-988c-670f6a09dcf1,EMP133,Advanced Python,2026-04-22,True,82
-6217fc2b-df18-4d8f-930c-c8c0e16ef386,EMP134,Leadership Skills,2026-03-17,False,72
-7042c3b1-6348-4f19-9669-df07c1c46401,EMP134,Project Management,2026-03-23,True,55
-999ebe4a-77d2-43dd-a8bd-490a574db6ee,EMP135,Compliance 101,2026-02-26,True,72
-91d2cc02-4972-4565-adab-132e7778dd42,EMP135,Advanced Python,2026-06-26,False,59
-3c7798d4-5031-445a-8110-a73c80f093ec,EMP136,Compliance 101,2026-02-24,True,51
-507c3179-7788-4eed-9d10-6bbcc22520d0,EMP136,Security Awareness,2026-07-05,True,52
-25b97929-96d5-4f0a-9fda-1c569b29dd74,EMP136,Project Management,2026-05-09,False,61
-3e4514bd-ed42-4541-944f-9c49255bb44b,EMP137,Advanced Python,2026-05-18,True,87
-894659f0-4066-4eb9-bdc0-eca0e10ce502,EMP137,Compliance 101,2026-03-21,True,95
-48957553-eca2-44bc-8f25-5fed837319fd,EMP137,Leadership Skills,2026-05-15,True,85
-142497cf-76aa-45e8-8955-b566a6e6a6d5,EMP138,Project Management,2026-06-05,True,65
-febbdc2a-220c-4ca1-a85f-fe82ddc81758,EMP138,Security Awareness,2026-07-02,True,52
-942754fd-8e87-471b-9848-d51156884a09,EMP139,Advanced Python,2026-04-08,True,100
-4eb17b3c-5500-4575-aefe-7d27c5f6a6e8,EMP140,Security Awareness,2026-03-06,True,99
-bb7f464e-ad81-4a66-ae92-f81c7e2decb1,EMP140,Compliance 101,2026-04-12,True,95
-665a0138-8aa1-4e71-b60a-bd1488ae30a5,EMP140,Leadership Skills,2026-04-09,True,82
-c46aab7d-5867-4c5c-8eda-46b8c6acb8cc,EMP141,Advanced Python,2026-06-13,True,51
-96b4a0cf-7794-41c2-bf24-87edeb7043e8,EMP142,Advanced Python,2026-04-20,False,70
-37fe6d27-cbd7-4bf8-949f-25979c9c68ae,EMP143,Leadership Skills,2026-03-07,True,85
-228c6bca-2832-4c7c-9422-43dfbbdfab59,EMP143,Project Management,2026-03-29,True,92
-6e5a86e1-21f1-47e7-a00e-351c4276c659,EMP143,Advanced Python,2026-02-17,True,97
-3869ae91-98fa-44bc-a317-5ee13ccc161e,EMP144,Advanced Python,2026-06-11,False,70
-878ce67a-7caf-4d05-bb95-2962840e65dd,EMP145,Compliance 101,2026-07-10,True,92
-0f3e85ba-dc1f-4596-b52a-a1d7e6d2fe93,EMP146,Security Awareness,2026-03-20,True,95
-f9dde00e-8cfc-4bc7-b0c1-db51885a4815,EMP147,Project Management,2026-04-10,False,73
-a8bdb129-e9dd-447b-b0b9-e3c78cdc35aa,EMP147,Leadership Skills,2026-06-27,True,59
-80d6bf0b-9bad-43cf-a53a-050ff9d7dd40,EMP147,Security Awareness,2026-04-27,True,74
-22a1f30e-8a37-4cb5-91b0-d55129c91992,EMP148,Leadership Skills,2026-07-14,False,54
-9dc36ff2-a49e-44e4-b683-9200ea03e03f,EMP148,Compliance 101,2026-06-09,True,50
-89c47438-24ff-44fe-932c-087dcbd94d93,EMP149,Project Management,2026-03-28,True,75
-7d6f8c67-0e97-415c-9864-40cda6b35c3b,EMP149,Advanced Python,2026-07-27,True,70
-39016b6f-b384-403d-88b2-280c6337267d,EMP150,Leadership Skills,2026-07-27,False,68
+event_id,EmployeeNumber,TrainingTimesLastYear,Education,EducationField
+TRN000001,1,0,2,Life Sciences
+TRN000002,2,3,1,Life Sciences
+TRN000003,4,3,2,Other
+TRN000004,5,3,4,Life Sciences
+TRN000005,7,3,1,Medical
+TRN000006,8,2,2,Life Sciences
+TRN000007,10,3,3,Medical
+TRN000008,11,2,1,Life Sciences
+TRN000009,12,2,3,Life Sciences
+TRN000010,13,3,3,Medical
+TRN000011,14,5,3,Medical
+TRN000012,15,3,2,Life Sciences
+TRN000013,16,1,1,Life Sciences
+TRN000014,18,2,2,Medical
+TRN000015,19,4,3,Life Sciences
+TRN000016,20,1,4,Life Sciences
+TRN000017,21,5,2,Life Sciences
+TRN000018,22,2,2,Medical
+TRN000019,23,3,4,Life Sciences
+TRN000020,24,3,3,Life Sciences
+TRN000021,26,5,2,Other
+TRN000022,27,4,4,Life Sciences
+TRN000023,28,4,4,Life Sciences
+TRN000024,30,6,2,Life Sciences
+TRN000025,31,2,1,Medical
+TRN000026,32,3,3,Other
+TRN000027,33,5,1,Life Sciences
+TRN000028,35,2,4,Marketing
+TRN000029,36,4,4,Medical
+TRN000030,38,2,4,Marketing
+TRN000031,39,3,3,Medical
+TRN000032,40,5,4,Other
+TRN000033,41,5,2,Medical
+TRN000034,42,6,3,Technical Degree
+TRN000035,45,2,3,Medical
+TRN000036,46,3,2,Medical
+TRN000037,47,2,2,Marketing
+TRN000038,49,3,3,Marketing
+TRN000039,51,3,4,Life Sciences
+TRN000040,52,3,3,Life Sciences
+TRN000041,53,3,2,Other
+TRN000042,54,6,4,Life Sciences
+TRN000043,55,2,3,Life Sciences
+TRN000044,56,0,3,Life Sciences
+TRN000045,57,2,2,Medical
+TRN000046,58,0,3,Technical Degree
+TRN000047,60,2,4,Marketing
+TRN000048,61,1,2,Life Sciences
+TRN000049,62,4,4,Marketing
+TRN000050,63,2,1,Life Sciences
+TRN000051,64,2,2,Life Sciences
+TRN000052,65,3,4,Technical Degree
+TRN000053,68,2,5,Marketing
+TRN000054,70,3,2,Medical
+TRN000055,72,2,3,Marketing
+TRN000056,73,1,2,Life Sciences
+TRN000057,74,3,5,Life Sciences
+TRN000058,75,3,4,Medical
+TRN000059,76,3,4,Life Sciences
+TRN000060,77,2,4,Life Sciences
+TRN000061,78,3,3,Medical
+TRN000062,79,2,5,Life Sciences
+TRN000063,80,2,2,Medical
+TRN000064,81,3,3,Life Sciences
+TRN000065,83,2,3,Technical Degree
+TRN000066,84,2,3,Medical
+TRN000067,85,3,3,Life Sciences
+TRN000068,86,2,3,Life Sciences
+TRN000069,88,2,3,Medical
+TRN000070,90,0,3,Medical
+TRN000071,91,2,1,Life Sciences
+TRN000072,94,3,3,Life Sciences
+TRN000073,95,4,4,Medical
+TRN000074,96,3,3,Life Sciences
+TRN000075,97,3,3,Life Sciences
+TRN000076,98,2,4,Life Sciences
+TRN000077,100,2,4,Marketing
+TRN000078,101,3,4,Other
+TRN000079,102,3,4,Medical
+TRN000080,103,2,2,Medical
+TRN000081,104,1,1,Life Sciences
+TRN000082,105,3,3,Medical
+TRN000083,106,4,2,Life Sciences
+TRN000084,107,3,3,Medical
+TRN000085,110,2,2,Medical
+TRN000086,112,3,3,Life Sciences
+TRN000087,113,3,1,Technical Degree
+TRN000088,116,4,4,Life Sciences
+TRN000089,117,3,3,Life Sciences
+TRN000090,118,3,2,Medical
+TRN000091,119,3,4,Life Sciences
+TRN000092,120,2,4,Marketing
+TRN000093,121,4,2,Medical
+TRN000094,124,5,3,Medical
+TRN000095,125,0,4,Medical
+TRN000096,126,5,4,Technical Degree
+TRN000097,128,2,2,Other
+TRN000098,129,3,3,Medical
+TRN000099,131,1,4,Medical
+TRN000100,132,3,3,Medical
+TRN000101,133,3,4,Human Resources
+TRN000102,134,2,1,Life Sciences
+TRN000103,137,5,3,Life Sciences
+TRN000104,138,3,4,Other
+TRN000105,139,2,2,Life Sciences
+TRN000106,140,3,4,Human Resources
+TRN000107,141,1,3,Life Sciences
+TRN000108,142,1,3,Marketing
+TRN000109,143,2,1,Medical
+TRN000110,144,5,3,Medical
+TRN000111,145,1,4,Medical
+TRN000112,147,3,3,Life Sciences
+TRN000113,148,3,3,Human Resources
+TRN000114,150,2,1,Life Sciences
+TRN000115,151,3,4,Life Sciences
+TRN000116,152,3,3,Life Sciences
+TRN000117,153,6,3,Medical
+TRN000118,154,6,2,Technical Degree
+TRN000119,155,2,2,Life Sciences
+TRN000120,158,3,2,Life Sciences
+TRN000121,159,2,3,Life Sciences
+TRN000122,160,2,2,Marketing
+TRN000123,161,2,4,Life Sciences
+TRN000124,162,5,3,Life Sciences
+TRN000125,163,3,4,Life Sciences
+TRN000126,164,3,3,Other
+TRN000127,165,3,4,Medical
+TRN000128,167,2,1,Marketing
+TRN000129,169,2,1,Technical Degree
+TRN000130,170,2,4,Medical
+TRN000131,171,2,3,Medical
+TRN000132,174,3,3,Marketing
+TRN000133,175,2,3,Life Sciences
+TRN000134,176,2,1,Life Sciences
+TRN000135,177,3,1,Life Sciences
+TRN000136,178,0,2,Medical
+TRN000137,179,2,4,Life Sciences
+TRN000138,182,1,4,Life Sciences
+TRN000139,183,3,3,Life Sciences
+TRN000140,184,2,3,Human Resources
+TRN000141,190,2,3,Medical
+TRN000142,192,2,3,Medical
+TRN000143,193,2,5,Technical Degree
+TRN000144,194,4,3,Life Sciences
+TRN000145,195,2,2,Medical
+TRN000146,197,3,3,Technical Degree
+TRN000147,198,3,1,Medical
+TRN000148,199,2,3,Life Sciences
+TRN000149,200,2,4,Life Sciences
+TRN000150,201,3,1,Medical
+TRN000151,202,2,3,Medical
+TRN000152,204,3,5,Marketing
+TRN000153,205,3,2,Marketing
+TRN000154,206,2,3,Life Sciences
+TRN000155,207,2,3,Marketing
+TRN000156,208,1,1,Technical Degree
+TRN000157,211,2,4,Medical
+TRN000158,214,3,3,Medical
+TRN000159,215,2,4,Marketing
+TRN000160,216,3,4,Marketing
+TRN000161,217,6,1,Medical
+TRN000162,218,1,3,Medical
+TRN000163,221,2,3,Medical
+TRN000164,223,2,2,Life Sciences
+TRN000165,224,2,3,Medical
+TRN000166,226,5,3,Life Sciences
+TRN000167,227,2,3,Life Sciences
+TRN000168,228,2,3,Life Sciences
+TRN000169,230,2,4,Life Sciences
+TRN000170,231,2,5,Life Sciences
+TRN000171,233,3,3,Technical Degree
+TRN000172,235,5,1,Technical Degree
+TRN000173,238,3,2,Medical
+TRN000174,239,4,3,Medical
+TRN000175,240,3,2,Life Sciences
+TRN000176,241,3,3,Life Sciences
+TRN000177,242,2,3,Life Sciences
+TRN000178,243,3,3,Life Sciences
+TRN000179,244,2,2,Marketing
+TRN000180,245,3,2,Life Sciences
+TRN000181,246,0,1,Medical
+TRN000182,247,3,2,Medical
+TRN000183,248,5,2,Marketing
+TRN000184,249,2,3,Medical
+TRN000185,250,3,2,Medical
+TRN000186,252,5,3,Medical
+TRN000187,253,2,1,Medical
+TRN000188,254,3,4,Medical
+TRN000189,256,2,1,Life Sciences
+TRN000190,258,6,3,Medical
+TRN000191,259,5,4,Life Sciences
+TRN000192,260,2,3,Medical
+TRN000193,261,1,2,Life Sciences
+TRN000194,262,3,3,Medical
+TRN000195,264,1,2,Medical
+TRN000196,267,3,3,Life Sciences
+TRN000197,269,5,3,Medical
+TRN000198,270,5,2,Medical
+TRN000199,271,3,4,Life Sciences
+TRN000200,273,3,3,Technical Degree
+TRN000201,274,1,1,Technical Degree
+TRN000202,275,0,4,Life Sciences
+TRN000203,277,4,4,Medical
+TRN000204,281,2,2,Medical
+TRN000205,282,2,1,Medical
+TRN000206,283,3,3,Marketing
+TRN000207,284,2,3,Life Sciences
+TRN000208,286,2,1,Medical
+TRN000209,287,5,5,Life Sciences
+TRN000210,288,3,4,Medical
+TRN000211,291,2,4,Medical
+TRN000212,292,2,1,Life Sciences
+TRN000213,293,2,3,Life Sciences
+TRN000214,296,5,4,Life Sciences
+TRN000215,297,5,3,Technical Degree
+TRN000216,298,3,3,Life Sciences
+TRN000217,299,5,4,Marketing
+TRN000218,300,1,3,Technical Degree
+TRN000219,302,2,3,Medical
+TRN000220,303,4,3,Marketing
+TRN000221,304,3,2,Life Sciences
+TRN000222,305,3,4,Medical
+TRN000223,306,1,3,Other
+TRN000224,307,6,3,Life Sciences
+TRN000225,308,2,4,Medical
+TRN000226,309,6,3,Life Sciences
+TRN000227,311,2,4,Marketing
+TRN000228,312,5,1,Medical
+TRN000229,314,3,3,Marketing
+TRN000230,315,3,1,Medical
+TRN000231,316,3,3,Life Sciences
+TRN000232,319,3,2,Technical Degree
+TRN000233,321,2,2,Medical
+TRN000234,323,3,4,Medical
+TRN000235,325,2,3,Medical
+TRN000236,327,3,3,Marketing
+TRN000237,328,3,2,Life Sciences
+TRN000238,329,2,4,Life Sciences
+TRN000239,330,5,2,Life Sciences
+TRN000240,331,2,3,Life Sciences
+TRN000241,332,1,4,Medical
+TRN000242,333,2,4,Marketing
+TRN000243,334,2,2,Life Sciences
+TRN000244,335,3,2,Technical Degree
+TRN000245,336,2,3,Other
+TRN000246,337,3,4,Medical
+TRN000247,338,2,4,Life Sciences
+TRN000248,339,3,4,Life Sciences
+TRN000249,340,2,2,Medical
+TRN000250,341,1,4,Life Sciences
+TRN000251,342,5,3,Medical
+TRN000252,343,1,4,Technical Degree
+TRN000253,346,1,3,Life Sciences
+TRN000254,347,1,2,Life Sciences
+TRN000255,349,2,2,Marketing
+TRN000256,350,3,3,Life Sciences
+TRN000257,351,4,3,Medical
+TRN000258,352,5,2,Medical
+TRN000259,353,0,3,Life Sciences
+TRN000260,355,2,2,Medical
+TRN000261,359,3,3,Life Sciences
+TRN000262,361,0,2,Life Sciences
+TRN000263,362,5,1,Technical Degree
+TRN000264,363,2,3,Technical Degree
+TRN000265,364,5,4,Life Sciences
+TRN000266,366,2,3,Medical
+TRN000267,367,2,3,Medical
+TRN000268,369,2,2,Life Sciences
+TRN000269,372,2,2,Medical
+TRN000270,373,4,3,Life Sciences
+TRN000271,374,2,3,Medical
+TRN000272,376,2,4,Life Sciences
+TRN000273,377,3,3,Medical
+TRN000274,378,5,4,Medical
+TRN000275,379,4,2,Medical
+TRN000276,380,2,4,Medical
+TRN000277,381,6,3,Life Sciences
+TRN000278,382,3,2,Medical
+TRN000279,384,6,3,Life Sciences
+TRN000280,385,4,1,Life Sciences
+TRN000281,386,5,4,Medical
+TRN000282,387,3,1,Life Sciences
+TRN000283,388,3,2,Life Sciences
+TRN000284,389,4,2,Technical Degree
+TRN000285,390,3,2,Medical
+TRN000286,391,3,3,Life Sciences
+TRN000287,392,0,3,Life Sciences
+TRN000288,393,2,4,Life Sciences
+TRN000289,394,2,4,Medical
+TRN000290,395,3,2,Life Sciences
+TRN000291,396,4,4,Life Sciences
+TRN000292,397,2,3,Technical Degree
+TRN000293,399,5,3,Marketing
+TRN000294,401,0,4,Marketing
+TRN000295,403,3,3,Medical
+TRN000296,404,2,3,Marketing
+TRN000297,405,2,3,Life Sciences
+TRN000298,406,3,3,Marketing
+TRN000299,407,2,4,Life Sciences
+TRN000300,408,3,3,Medical
+TRN000301,410,2,4,Life Sciences
+TRN000302,411,2,3,Medical
+TRN000303,412,2,2,Medical
+TRN000304,416,3,3,Technical Degree
+TRN000305,417,5,3,Medical
+TRN000306,419,3,4,Life Sciences
+TRN000307,420,3,3,Life Sciences
+TRN000308,421,2,2,Life Sciences
+TRN000309,422,2,4,Life Sciences
+TRN000310,423,4,4,Technical Degree
+TRN000311,424,1,3,Human Resources
+TRN000312,425,2,3,Life Sciences
+TRN000313,426,2,4,Life Sciences
+TRN000314,428,2,4,Life Sciences
+TRN000315,429,3,1,Medical
+TRN000316,430,5,4,Life Sciences
+TRN000317,431,2,2,Technical Degree
+TRN000318,433,3,4,Medical
+TRN000319,434,2,3,Life Sciences
+TRN000320,436,2,2,Technical Degree
+TRN000321,437,3,3,Life Sciences
+TRN000322,438,3,3,Marketing
+TRN000323,439,0,4,Medical
+TRN000324,440,4,4,Medical
+TRN000325,441,2,2,Medical
+TRN000326,442,2,2,Life Sciences
+TRN000327,444,2,2,Medical
+TRN000328,445,3,2,Medical
+TRN000329,446,6,3,Marketing
+TRN000330,447,2,5,Life Sciences
+TRN000331,448,3,4,Life Sciences
+TRN000332,449,0,1,Marketing
+TRN000333,450,4,4,Life Sciences
+TRN000334,451,1,3,Life Sciences
+TRN000335,452,3,4,Other
+TRN000336,453,2,2,Medical
+TRN000337,454,4,4,Other
+TRN000338,455,2,5,Other
+TRN000339,456,2,3,Marketing
+TRN000340,458,3,4,Marketing
+TRN000341,460,2,2,Medical
+TRN000342,461,3,2,Life Sciences
+TRN000343,462,2,4,Medical
+TRN000344,463,2,1,Marketing
+TRN000345,464,5,4,Technical Degree
+TRN000346,465,2,1,Life Sciences
+TRN000347,466,3,3,Medical
+TRN000348,467,3,1,Medical
+TRN000349,468,2,5,Life Sciences
+TRN000350,469,3,3,Life Sciences
+TRN000351,470,5,1,Technical Degree
+TRN000352,471,4,3,Medical
+TRN000353,473,3,1,Medical
+TRN000354,474,2,3,Medical
+TRN000355,475,2,2,Technical Degree
+TRN000356,476,3,3,Life Sciences
+TRN000357,477,6,4,Other
+TRN000358,478,3,1,Technical Degree
+TRN000359,479,6,5,Medical
+TRN000360,481,2,4,Medical
+TRN000361,482,2,4,Medical
+TRN000362,483,3,4,Life Sciences
+TRN000363,484,3,2,Medical
+TRN000364,485,2,3,Marketing
+TRN000365,486,3,3,Medical
+TRN000366,487,2,4,Medical
+TRN000367,488,5,3,Marketing
+TRN000368,491,2,3,Technical Degree
+TRN000369,492,6,2,Marketing
+TRN000370,493,5,4,Life Sciences
+TRN000371,494,0,3,Life Sciences
+TRN000372,495,4,3,Life Sciences
+TRN000373,496,5,4,Life Sciences
+TRN000374,497,2,2,Medical
+TRN000375,498,1,4,Life Sciences
+TRN000376,499,2,3,Other
+TRN000377,500,2,2,Life Sciences
+TRN000378,501,3,3,Life Sciences
+TRN000379,502,3,3,Marketing
+TRN000380,505,2,3,Life Sciences
+TRN000381,507,2,4,Marketing
+TRN000382,508,3,1,Technical Degree
+TRN000383,510,2,1,Technical Degree
+TRN000384,511,1,3,Medical
+TRN000385,513,2,2,Medical
+TRN000386,514,4,3,Technical Degree
+TRN000387,515,2,3,Life Sciences
+TRN000388,516,5,2,Marketing
+TRN000389,517,5,4,Life Sciences
+TRN000390,518,2,4,Life Sciences
+TRN000391,520,3,3,Life Sciences
+TRN000392,521,3,3,Medical
+TRN000393,522,4,2,Medical
+TRN000394,523,3,4,Marketing
+TRN000395,524,5,2,Medical
+TRN000396,525,1,3,Medical
+TRN000397,526,3,4,Other
+TRN000398,527,3,2,Life Sciences
+TRN000399,529,2,5,Medical
+TRN000400,530,3,2,Life Sciences
+TRN000401,531,3,1,Life Sciences
+TRN000402,532,0,3,Life Sciences
+TRN000403,533,6,3,Technical Degree
+TRN000404,534,2,3,Marketing
+TRN000405,536,2,2,Medical
+TRN000406,538,5,3,Medical
+TRN000407,543,4,3,Medical
+TRN000408,544,3,2,Life Sciences
+TRN000409,546,2,2,Life Sciences
+TRN000410,547,3,2,Life Sciences
+TRN000411,548,2,3,Life Sciences
+TRN000412,549,5,3,Life Sciences
+TRN000413,550,5,3,Medical
+TRN000414,551,4,4,Technical Degree
+TRN000415,554,4,1,Technical Degree
+TRN000416,555,3,2,Marketing
+TRN000417,556,3,2,Life Sciences
+TRN000418,558,2,4,Life Sciences
+TRN000419,560,3,3,Life Sciences
+TRN000420,562,3,3,Life Sciences
+TRN000421,564,2,4,Medical
+TRN000422,565,2,5,Technical Degree
+TRN000423,566,3,2,Technical Degree
+TRN000424,567,3,4,Other
+TRN000425,568,3,3,Marketing
+TRN000426,569,2,4,Life Sciences
+TRN000427,571,2,3,Medical
+TRN000428,573,5,3,Marketing
+TRN000429,574,2,2,Medical
+TRN000430,575,2,3,Life Sciences
+TRN000431,577,2,3,Life Sciences
+TRN000432,578,3,4,Life Sciences
+TRN000433,579,3,4,Life Sciences
+TRN000434,580,3,3,Marketing
+TRN000435,581,6,1,Life Sciences
+TRN000436,582,2,1,Medical
+TRN000437,584,2,1,Medical
+TRN000438,585,3,1,Marketing
+TRN000439,586,2,3,Life Sciences
+TRN000440,587,2,3,Life Sciences
+TRN000441,590,2,3,Human Resources
+TRN000442,591,4,2,Other
+TRN000443,592,3,4,Medical
+TRN000444,593,3,1,Technical Degree
+TRN000445,595,2,5,Marketing
+TRN000446,597,2,5,Life Sciences
+TRN000447,599,3,2,Life Sciences
+TRN000448,600,2,3,Marketing
+TRN000449,601,3,3,Life Sciences
+TRN000450,602,3,1,Life Sciences
+TRN000451,604,2,1,Life Sciences
+TRN000452,605,5,3,Medical
+TRN000453,606,3,3,Other
+TRN000454,608,2,4,Life Sciences
+TRN000455,611,2,3,Technical Degree
+TRN000456,612,2,5,Medical
+TRN000457,613,3,3,Life Sciences
+TRN000458,614,3,3,Marketing
+TRN000459,615,2,3,Other
+TRN000460,616,3,4,Other
+TRN000461,618,5,2,Medical
+TRN000462,620,3,3,Medical
+TRN000463,621,3,4,Life Sciences
+TRN000464,622,3,3,Technical Degree
+TRN000465,623,3,3,Technical Degree
+TRN000466,624,3,1,Medical
+TRN000467,625,2,5,Life Sciences
+TRN000468,626,6,4,Medical
+TRN000469,630,3,2,Technical Degree
+TRN000470,631,2,4,Other
+TRN000471,632,3,3,Medical
+TRN000472,634,4,3,Medical
+TRN000473,635,2,4,Life Sciences
+TRN000474,638,5,4,Life Sciences
+TRN000475,639,3,3,Medical
+TRN000476,641,5,2,Marketing
+TRN000477,643,2,2,Other
+TRN000478,644,2,3,Medical
+TRN000479,645,1,1,Medical
+TRN000480,647,4,3,Life Sciences
+TRN000481,648,2,4,Life Sciences
+TRN000482,649,3,2,Life Sciences
+TRN000483,650,2,4,Medical
+TRN000484,652,3,2,Other
+TRN000485,653,4,4,Medical
+TRN000486,655,5,4,Medical
+TRN000487,656,3,3,Marketing
+TRN000488,657,0,3,Life Sciences
+TRN000489,659,4,4,Life Sciences
+TRN000490,661,3,4,Other
+TRN000491,662,3,1,Life Sciences
+TRN000492,663,3,5,Medical
+TRN000493,664,3,4,Life Sciences
+TRN000494,665,1,4,Life Sciences
+TRN000495,666,3,3,Technical Degree
+TRN000496,667,3,1,Marketing
+TRN000497,669,2,1,Technical Degree
+TRN000498,671,2,4,Other
+TRN000499,675,3,1,Medical
+TRN000500,677,3,4,Marketing
+TRN000501,679,2,4,Life Sciences
+TRN000502,680,2,3,Medical
+TRN000503,682,2,1,Medical
+TRN000504,683,4,5,Life Sciences
+TRN000505,684,4,4,Life Sciences
+TRN000506,686,2,3,Life Sciences
+TRN000507,689,2,3,Other
+TRN000508,690,5,2,Medical
+TRN000509,691,3,4,Life Sciences
+TRN000510,692,2,3,Life Sciences
+TRN000511,698,1,4,Medical
+TRN000512,699,2,2,Medical
+TRN000513,700,0,4,Medical
+TRN000514,701,5,1,Medical
+TRN000515,702,3,3,Life Sciences
+TRN000516,704,3,3,Life Sciences
+TRN000517,705,3,3,Medical
+TRN000518,707,4,3,Life Sciences
+TRN000519,709,2,4,Marketing
+TRN000520,710,5,4,Life Sciences
+TRN000521,712,3,1,Marketing
+TRN000522,714,3,1,Medical
+TRN000523,715,2,2,Life Sciences
+TRN000524,716,3,1,Medical
+TRN000525,717,3,3,Medical
+TRN000526,720,3,2,Life Sciences
+TRN000527,721,4,4,Technical Degree
+TRN000528,722,2,3,Marketing
+TRN000529,723,4,2,Technical Degree
+TRN000530,724,4,4,Life Sciences
+TRN000531,725,3,2,Life Sciences
+TRN000532,727,6,2,Life Sciences
+TRN000533,728,2,4,Marketing
+TRN000534,729,2,4,Life Sciences
+TRN000535,730,3,3,Life Sciences
+TRN000536,731,2,4,Human Resources
+TRN000537,732,1,4,Marketing
+TRN000538,733,4,2,Life Sciences
+TRN000539,734,3,3,Human Resources
+TRN000540,738,2,4,Marketing
+TRN000541,741,4,2,Life Sciences
+TRN000542,742,2,3,Life Sciences
+TRN000543,743,4,3,Life Sciences
+TRN000544,744,5,3,Medical
+TRN000545,746,2,3,Medical
+TRN000546,747,2,5,Marketing
+TRN000547,749,6,3,Life Sciences
+TRN000548,752,2,3,Medical
+TRN000549,754,5,3,Life Sciences
+TRN000550,757,2,2,Medical
+TRN000551,758,2,1,Medical
+TRN000552,760,3,3,Human Resources
+TRN000553,762,1,3,Medical
+TRN000554,763,2,1,Medical
+TRN000555,764,2,3,Medical
+TRN000556,766,2,3,Marketing
+TRN000557,769,4,3,Life Sciences
+TRN000558,771,2,4,Life Sciences
+TRN000559,772,2,4,Life Sciences
+TRN000560,773,0,5,Medical
+TRN000561,775,3,5,Life Sciences
+TRN000562,776,3,4,Marketing
+TRN000563,780,2,4,Other
+TRN000564,781,5,1,Medical
+TRN000565,783,3,2,Technical Degree
+TRN000566,784,3,1,Medical
+TRN000567,785,2,2,Life Sciences
+TRN000568,786,5,3,Other
+TRN000569,787,2,3,Medical
+TRN000570,789,1,4,Life Sciences
+TRN000571,791,3,4,Medical
+TRN000572,792,2,2,Life Sciences
+TRN000573,793,3,3,Medical
+TRN000574,796,2,3,Technical Degree
+TRN000575,797,2,4,Life Sciences
+TRN000576,799,4,4,Medical
+TRN000577,800,3,1,Marketing
+TRN000578,802,3,1,Life Sciences
+TRN000579,803,2,4,Life Sciences
+TRN000580,804,3,4,Medical
+TRN000581,805,1,4,Life Sciences
+TRN000582,806,2,3,Life Sciences
+TRN000583,807,2,2,Medical
+TRN000584,808,1,2,Life Sciences
+TRN000585,809,4,3,Life Sciences
+TRN000586,811,2,3,Life Sciences
+TRN000587,812,4,3,Life Sciences
+TRN000588,813,3,4,Life Sciences
+TRN000589,815,3,3,Medical
+TRN000590,816,1,2,Life Sciences
+TRN000591,817,3,3,Medical
+TRN000592,819,3,3,Marketing
+TRN000593,820,3,2,Other
+TRN000594,823,2,3,Other
+TRN000595,824,3,2,Life Sciences
+TRN000596,825,2,4,Life Sciences
+TRN000597,826,0,4,Life Sciences
+TRN000598,827,4,2,Life Sciences
+TRN000599,828,3,4,Medical
+TRN000600,829,2,3,Human Resources
+TRN000601,830,3,3,Life Sciences
+TRN000602,832,6,4,Medical
+TRN000603,833,4,3,Medical
+TRN000604,834,3,3,Life Sciences
+TRN000605,836,3,3,Life Sciences
+TRN000606,837,3,3,Life Sciences
+TRN000607,838,3,4,Life Sciences
+TRN000608,840,3,3,Marketing
+TRN000609,842,3,1,Medical
+TRN000610,843,3,2,Life Sciences
+TRN000611,844,3,1,Technical Degree
+TRN000612,845,3,3,Other
+TRN000613,846,2,4,Marketing
+TRN000614,847,1,2,Human Resources
+TRN000615,848,2,2,Medical
+TRN000616,850,6,3,Medical
+TRN000617,851,2,4,Marketing
+TRN000618,852,2,3,Medical
+TRN000619,854,3,1,Medical
+TRN000620,855,5,3,Medical
+TRN000621,856,3,1,Medical
+TRN000622,857,1,2,Life Sciences
+TRN000623,859,3,4,Life Sciences
+TRN000624,861,3,4,Life Sciences
+TRN000625,862,3,2,Marketing
+TRN000626,864,2,3,Marketing
+TRN000627,865,3,2,Medical
+TRN000628,867,3,4,Medical
+TRN000629,868,2,4,Marketing
+TRN000630,869,6,2,Medical
+TRN000631,872,2,2,Life Sciences
+TRN000632,874,2,4,Life Sciences
+TRN000633,875,2,1,Medical
+TRN000634,878,3,3,Life Sciences
+TRN000635,879,3,1,Other
+TRN000636,880,2,3,Life Sciences
+TRN000637,881,3,4,Life Sciences
+TRN000638,882,2,3,Life Sciences
+TRN000639,885,1,1,Marketing
+TRN000640,887,2,3,Technical Degree
+TRN000641,888,2,1,Life Sciences
+TRN000642,889,3,2,Life Sciences
+TRN000643,893,3,3,Marketing
+TRN000644,894,1,3,Life Sciences
+TRN000645,895,2,4,Life Sciences
+TRN000646,896,3,3,Medical
+TRN000647,897,3,3,Marketing
+TRN000648,899,2,3,Technical Degree
+TRN000649,900,3,2,Medical
+TRN000650,901,0,4,Life Sciences
+TRN000651,902,2,3,Life Sciences
+TRN000652,903,2,2,Marketing
+TRN000653,904,2,2,Medical
+TRN000654,905,3,4,Life Sciences
+TRN000655,909,2,3,Life Sciences
+TRN000656,910,4,2,Human Resources
+TRN000657,911,2,4,Life Sciences
+TRN000658,912,5,1,Medical
+TRN000659,913,0,2,Life Sciences
+TRN000660,916,3,4,Medical
+TRN000661,918,3,1,Life Sciences
+TRN000662,920,2,3,Life Sciences
+TRN000663,922,3,3,Medical
+TRN000664,923,3,1,Other
+TRN000665,924,2,1,Life Sciences
+TRN000666,925,3,4,Life Sciences
+TRN000667,926,3,1,Life Sciences
+TRN000668,927,1,4,Life Sciences
+TRN000669,930,2,3,Medical
+TRN000670,932,2,3,Medical
+TRN000671,933,2,3,Life Sciences
+TRN000672,934,3,3,Life Sciences
+TRN000673,936,6,2,Medical
+TRN000674,939,1,4,Other
+TRN000675,940,3,3,Technical Degree
+TRN000676,941,2,4,Life Sciences
+TRN000677,942,2,1,Life Sciences
+TRN000678,944,3,2,Other
+TRN000679,945,2,4,Medical
+TRN000680,947,2,2,Marketing
+TRN000681,949,6,4,Other
+TRN000682,950,3,3,Technical Degree
+TRN000683,951,3,3,Life Sciences
+TRN000684,952,2,2,Marketing
+TRN000685,954,2,4,Marketing
+TRN000686,956,2,3,Medical
+TRN000687,957,3,3,Medical
+TRN000688,958,6,4,Medical
+TRN000689,959,3,3,Other
+TRN000690,960,2,3,Technical Degree
+TRN000691,961,2,3,Medical
+TRN000692,964,2,4,Medical
+TRN000693,966,2,4,Medical
+TRN000694,967,6,1,Life Sciences
+TRN000695,969,3,3,Life Sciences
+TRN000696,970,2,4,Life Sciences
+TRN000697,972,5,2,Life Sciences
+TRN000698,974,5,3,Technical Degree
+TRN000699,975,3,3,Medical
+TRN000700,976,2,2,Life Sciences
+TRN000701,977,4,3,Technical Degree
+TRN000702,981,3,2,Medical
+TRN000703,982,2,2,Other
+TRN000704,983,1,3,Technical Degree
+TRN000705,984,2,4,Life Sciences
+TRN000706,985,3,5,Life Sciences
+TRN000707,986,2,3,Life Sciences
+TRN000708,987,3,4,Medical
+TRN000709,990,3,4,Technical Degree
+TRN000710,991,0,2,Medical
+TRN000711,992,2,3,Life Sciences
+TRN000712,994,5,3,Life Sciences
+TRN000713,995,4,1,Life Sciences
+TRN000714,996,2,4,Medical
+TRN000715,997,1,2,Medical
+TRN000716,998,2,4,Other
+TRN000717,999,2,3,Medical
+TRN000718,1001,2,4,Technical Degree
+TRN000719,1002,2,2,Life Sciences
+TRN000720,1003,0,2,Life Sciences
+TRN000721,1004,2,3,Life Sciences
+TRN000722,1005,2,3,Life Sciences
+TRN000723,1006,0,1,Medical
+TRN000724,1007,3,2,Medical
+TRN000725,1009,6,1,Medical
+TRN000726,1010,2,4,Other
+TRN000727,1011,1,1,Life Sciences
+TRN000728,1012,2,2,Life Sciences
+TRN000729,1013,2,3,Technical Degree
+TRN000730,1014,3,4,Medical
+TRN000731,1015,4,2,Life Sciences
+TRN000732,1016,2,3,Medical
+TRN000733,1017,3,3,Medical
+TRN000734,1018,2,2,Medical
+TRN000735,1019,3,1,Life Sciences
+TRN000736,1022,0,3,Life Sciences
+TRN000737,1024,3,4,Life Sciences
+TRN000738,1025,6,2,Medical
+TRN000739,1026,3,1,Life Sciences
+TRN000740,1027,2,4,Life Sciences
+TRN000741,1028,4,3,Other
+TRN000742,1029,3,2,Marketing
+TRN000743,1030,5,3,Life Sciences
+TRN000744,1032,4,3,Life Sciences
+TRN000745,1033,2,2,Medical
+TRN000746,1034,3,4,Medical
+TRN000747,1035,3,1,Life Sciences
+TRN000748,1036,1,4,Life Sciences
+TRN000749,1037,6,2,Medical
+TRN000750,1038,3,1,Marketing
+TRN000751,1039,2,3,Medical
+TRN000752,1040,3,3,Life Sciences
+TRN000753,1042,1,4,Life Sciences
+TRN000754,1043,2,3,Medical
+TRN000755,1044,2,1,Life Sciences
+TRN000756,1045,4,2,Life Sciences
+TRN000757,1046,2,4,Medical
+TRN000758,1047,2,4,Marketing
+TRN000759,1048,1,2,Technical Degree
+TRN000760,1049,3,4,Medical
+TRN000761,1050,2,3,Marketing
+TRN000762,1052,3,3,Other
+TRN000763,1053,2,3,Life Sciences
+TRN000764,1055,2,4,Life Sciences
+TRN000765,1056,5,1,Medical
+TRN000766,1060,2,4,Other
+TRN000767,1061,2,4,Medical
+TRN000768,1062,3,3,Other
+TRN000769,1066,3,3,Marketing
+TRN000770,1068,5,1,Medical
+TRN000771,1069,0,4,Medical
+TRN000772,1070,4,4,Life Sciences
+TRN000773,1071,4,3,Medical
+TRN000774,1073,2,5,Medical
+TRN000775,1074,3,1,Medical
+TRN000776,1076,5,3,Medical
+TRN000777,1077,3,3,Marketing
+TRN000778,1079,6,3,Life Sciences
+TRN000779,1080,2,4,Life Sciences
+TRN000780,1081,2,4,Life Sciences
+TRN000781,1082,2,2,Technical Degree
+TRN000782,1083,2,2,Medical
+TRN000783,1084,1,3,Other
+TRN000784,1085,3,2,Technical Degree
+TRN000785,1088,4,1,Life Sciences
+TRN000786,1092,6,4,Technical Degree
+TRN000787,1094,4,5,Life Sciences
+TRN000788,1096,4,1,Life Sciences
+TRN000789,1097,4,3,Other
+TRN000790,1098,1,2,Medical
+TRN000791,1099,2,3,Life Sciences
+TRN000792,1100,2,3,Technical Degree
+TRN000793,1101,4,4,Medical
+TRN000794,1102,5,2,Life Sciences
+TRN000795,1103,1,1,Life Sciences
+TRN000796,1105,5,4,Life Sciences
+TRN000797,1106,3,1,Technical Degree
+TRN000798,1107,0,3,Medical
+TRN000799,1108,0,3,Medical
+TRN000800,1109,3,2,Medical
+TRN000801,1111,2,3,Medical
+TRN000802,1113,4,4,Other
+TRN000803,1114,3,3,Life Sciences
+TRN000804,1115,2,4,Life Sciences
+TRN000805,1116,3,4,Medical
+TRN000806,1117,2,4,Life Sciences
+TRN000807,1118,4,4,Life Sciences
+TRN000808,1119,2,4,Marketing
+TRN000809,1120,1,4,Life Sciences
+TRN000810,1121,3,3,Medical
+TRN000811,1124,3,1,Marketing
+TRN000812,1125,2,2,Marketing
+TRN000813,1126,1,3,Life Sciences
+TRN000814,1127,4,3,Life Sciences
+TRN000815,1128,2,3,Medical
+TRN000816,1131,6,1,Technical Degree
+TRN000817,1132,2,3,Life Sciences
+TRN000818,1133,0,4,Life Sciences
+TRN000819,1135,4,3,Life Sciences
+TRN000820,1136,2,1,Life Sciences
+TRN000821,1137,3,2,Marketing
+TRN000822,1138,3,4,Technical Degree
+TRN000823,1140,3,2,Life Sciences
+TRN000824,1143,2,3,Life Sciences
+TRN000825,1148,3,3,Medical
+TRN000826,1150,2,1,Medical
+TRN000827,1152,2,3,Human Resources
+TRN000828,1154,2,3,Life Sciences
+TRN000829,1156,0,1,Medical
+TRN000830,1157,3,4,Marketing
+TRN000831,1158,4,4,Life Sciences
+TRN000832,1160,5,3,Medical
+TRN000833,1161,2,2,Medical
+TRN000834,1162,0,3,Life Sciences
+TRN000835,1163,3,1,Life Sciences
+TRN000836,1164,2,4,Technical Degree
+TRN000837,1165,3,1,Life Sciences
+TRN000838,1166,3,4,Medical
+TRN000839,1167,2,3,Life Sciences
+TRN000840,1171,3,4,Marketing
+TRN000841,1172,2,4,Medical
+TRN000842,1173,2,3,Medical
+TRN000843,1175,4,1,Life Sciences
+TRN000844,1177,2,4,Medical
+TRN000845,1179,3,3,Marketing
+TRN000846,1180,3,2,Medical
+TRN000847,1182,2,3,Life Sciences
+TRN000848,1184,3,3,Medical
+TRN000849,1185,2,4,Other
+TRN000850,1188,2,3,Marketing
+TRN000851,1190,3,1,Life Sciences
+TRN000852,1191,2,4,Technical Degree
+TRN000853,1192,5,1,Medical
+TRN000854,1193,4,2,Life Sciences
+TRN000855,1195,2,3,Medical
+TRN000856,1196,2,3,Life Sciences
+TRN000857,1198,2,3,Life Sciences
+TRN000858,1200,4,4,Life Sciences
+TRN000859,1201,6,2,Medical
+TRN000860,1202,2,1,Life Sciences
+TRN000861,1203,5,4,Life Sciences
+TRN000862,1204,2,3,Marketing
+TRN000863,1206,3,3,Life Sciences
+TRN000864,1207,2,3,Human Resources
+TRN000865,1210,2,2,Life Sciences
+TRN000866,1211,3,4,Life Sciences
+TRN000867,1212,2,4,Medical
+TRN000868,1215,3,3,Medical
+TRN000869,1216,2,4,Medical
+TRN000870,1217,2,2,Life Sciences
+TRN000871,1218,2,4,Life Sciences
+TRN000872,1219,3,2,Life Sciences
+TRN000873,1220,3,3,Medical
+TRN000874,1221,4,4,Life Sciences
+TRN000875,1224,4,4,Life Sciences
+TRN000876,1225,3,4,Other
+TRN000877,1226,2,3,Marketing
+TRN000878,1228,3,4,Technical Degree
+TRN000879,1231,3,5,Medical
+TRN000880,1233,3,4,Marketing
+TRN000881,1234,2,3,Other
+TRN000882,1235,2,2,Life Sciences
+TRN000883,1237,2,3,Technical Degree
+TRN000884,1238,5,3,Medical
+TRN000885,1239,2,3,Technical Degree
+TRN000886,1240,4,4,Life Sciences
+TRN000887,1241,2,3,Medical
+TRN000888,1242,6,5,Medical
+TRN000889,1243,6,2,Marketing
+TRN000890,1244,3,3,Life Sciences
+TRN000891,1245,2,4,Life Sciences
+TRN000892,1246,5,1,Life Sciences
+TRN000893,1248,2,3,Medical
+TRN000894,1249,5,3,Life Sciences
+TRN000895,1250,2,3,Life Sciences
+TRN000896,1251,2,2,Medical
+TRN000897,1252,2,3,Medical
+TRN000898,1254,2,3,Life Sciences
+TRN000899,1255,2,3,Life Sciences
+TRN000900,1256,2,2,Medical
+TRN000901,1257,2,3,Technical Degree
+TRN000902,1258,4,2,Technical Degree
+TRN000903,1259,2,2,Life Sciences
+TRN000904,1260,2,3,Life Sciences
+TRN000905,1263,3,3,Life Sciences
+TRN000906,1264,2,3,Life Sciences
+TRN000907,1265,5,3,Technical Degree
+TRN000908,1267,5,3,Marketing
+TRN000909,1268,3,5,Marketing
+TRN000910,1269,2,3,Life Sciences
+TRN000911,1270,2,2,Life Sciences
+TRN000912,1273,4,1,Life Sciences
+TRN000913,1275,2,2,Life Sciences
+TRN000914,1277,2,3,Marketing
+TRN000915,1278,3,1,Medical
+TRN000916,1279,2,2,Life Sciences
+TRN000917,1280,2,2,Marketing
+TRN000918,1281,3,3,Marketing
+TRN000919,1282,5,3,Life Sciences
+TRN000920,1283,6,4,Medical
+TRN000921,1285,2,3,Medical
+TRN000922,1286,2,4,Medical
+TRN000923,1288,4,2,Life Sciences
+TRN000924,1289,5,3,Life Sciences
+TRN000925,1291,3,1,Life Sciences
+TRN000926,1292,2,4,Medical
+TRN000927,1293,3,4,Marketing
+TRN000928,1294,2,4,Life Sciences
+TRN000929,1295,2,3,Medical
+TRN000930,1296,2,3,Life Sciences
+TRN000931,1297,6,2,Medical
+TRN000932,1298,3,2,Medical
+TRN000933,1299,2,3,Technical Degree
+TRN000934,1301,2,3,Technical Degree
+TRN000935,1303,3,3,Medical
+TRN000936,1304,4,3,Medical
+TRN000937,1306,4,3,Medical
+TRN000938,1307,4,4,Medical
+TRN000939,1308,3,4,Life Sciences
+TRN000940,1309,3,2,Life Sciences
+TRN000941,1310,2,3,Medical
+TRN000942,1311,6,3,Technical Degree
+TRN000943,1312,0,4,Technical Degree
+TRN000944,1314,3,2,Life Sciences
+TRN000945,1315,6,3,Life Sciences
+TRN000946,1317,2,3,Life Sciences
+TRN000947,1318,2,4,Marketing
+TRN000948,1319,2,3,Life Sciences
+TRN000949,1321,2,4,Medical
+TRN000950,1322,6,2,Life Sciences
+TRN000951,1324,5,4,Life Sciences
+TRN000952,1329,4,2,Medical
+TRN000953,1331,2,3,Life Sciences
+TRN000954,1333,4,3,Life Sciences
+TRN000955,1334,3,1,Life Sciences
+TRN000956,1336,5,2,Medical
+TRN000957,1338,4,4,Life Sciences
+TRN000958,1340,0,2,Life Sciences
+TRN000959,1344,0,3,Life Sciences
+TRN000960,1346,4,3,Life Sciences
+TRN000961,1349,2,3,Marketing
+TRN000962,1350,3,4,Life Sciences
+TRN000963,1352,2,3,Life Sciences
+TRN000964,1355,3,2,Life Sciences
+TRN000965,1356,6,2,Medical
+TRN000966,1358,6,1,Medical
+TRN000967,1360,0,4,Medical
+TRN000968,1361,3,4,Life Sciences
+TRN000969,1362,2,3,Marketing
+TRN000970,1363,2,3,Life Sciences
+TRN000971,1364,4,3,Medical
+TRN000972,1367,1,2,Technical Degree
+TRN000973,1368,5,3,Life Sciences
+TRN000974,1369,0,3,Medical
+TRN000975,1371,3,1,Life Sciences
+TRN000976,1372,2,4,Marketing
+TRN000977,1373,0,3,Life Sciences
+TRN000978,1374,2,1,Technical Degree
+TRN000979,1375,0,1,Medical
+TRN000980,1377,1,3,Medical
+TRN000981,1379,3,3,Life Sciences
+TRN000982,1380,0,4,Marketing
+TRN000983,1382,2,3,Life Sciences
+TRN000984,1383,2,4,Technical Degree
+TRN000985,1387,0,3,Life Sciences
+TRN000986,1389,3,4,Medical
+TRN000987,1390,2,4,Life Sciences
+TRN000988,1391,5,3,Marketing
+TRN000989,1392,4,3,Life Sciences
+TRN000990,1394,2,1,Life Sciences
+TRN000991,1395,2,1,Life Sciences
+TRN000992,1396,3,1,Marketing
+TRN000993,1397,2,2,Life Sciences
+TRN000994,1399,3,1,Life Sciences
+TRN000995,1401,3,2,Medical
+TRN000996,1402,3,3,Medical
+TRN000997,1403,3,3,Marketing
+TRN000998,1405,2,4,Life Sciences
+TRN000999,1407,2,1,Medical
+TRN001000,1408,5,3,Human Resources
+TRN001001,1409,2,4,Other
+TRN001002,1411,6,3,Medical
+TRN001003,1412,2,2,Life Sciences
+TRN001004,1415,2,3,Technical Degree
+TRN001005,1417,2,3,Other
+TRN001006,1419,3,3,Other
+TRN001007,1420,2,2,Life Sciences
+TRN001008,1421,1,1,Other
+TRN001009,1422,3,3,Medical
+TRN001010,1423,3,3,Medical
+TRN001011,1424,4,4,Medical
+TRN001012,1425,3,4,Marketing
+TRN001013,1427,3,4,Life Sciences
+TRN001014,1428,3,4,Marketing
+TRN001015,1430,3,5,Life Sciences
+TRN001016,1431,2,4,Other
+TRN001017,1433,3,3,Life Sciences
+TRN001018,1434,3,1,Life Sciences
+TRN001019,1435,2,4,Life Sciences
+TRN001020,1436,3,4,Marketing
+TRN001021,1438,2,3,Technical Degree
+TRN001022,1439,2,2,Life Sciences
+TRN001023,1440,2,2,Technical Degree
+TRN001024,1441,3,2,Life Sciences
+TRN001025,1443,2,4,Medical
+TRN001026,1445,3,1,Medical
+TRN001027,1446,3,5,Marketing
+TRN001028,1447,2,3,Life Sciences
+TRN001029,1448,5,5,Medical
+TRN001030,1449,2,4,Other
+TRN001031,1453,5,2,Life Sciences
+TRN001032,1457,1,3,Marketing
+TRN001033,1458,2,3,Life Sciences
+TRN001034,1459,2,5,Life Sciences
+TRN001035,1460,2,3,Medical
+TRN001036,1461,3,2,Medical
+TRN001037,1464,2,3,Life Sciences
+TRN001038,1465,4,3,Technical Degree
+TRN001039,1466,3,3,Marketing
+TRN001040,1467,0,4,Technical Degree
+TRN001041,1468,5,1,Medical
+TRN001042,1469,4,3,Medical
+TRN001043,1471,5,3,Life Sciences
+TRN001044,1472,2,3,Medical
+TRN001045,1473,0,4,Technical Degree
+TRN001046,1474,3,3,Medical
+TRN001047,1475,3,3,Life Sciences
+TRN001048,1477,2,3,Medical
+TRN001049,1478,2,3,Other
+TRN001050,1479,2,1,Life Sciences
+TRN001051,1480,3,2,Medical
+TRN001052,1481,4,5,Marketing
+TRN001053,1482,2,3,Technical Degree
+TRN001054,1483,2,2,Life Sciences
+TRN001055,1484,3,4,Life Sciences
+TRN001056,1485,3,3,Medical
+TRN001057,1486,3,3,Technical Degree
+TRN001058,1487,4,3,Technical Degree
+TRN001059,1489,2,4,Medical
+TRN001060,1492,3,1,Life Sciences
+TRN001061,1494,2,3,Medical
+TRN001062,1495,2,2,Life Sciences
+TRN001063,1496,2,1,Medical
+TRN001064,1497,3,3,Life Sciences
+TRN001065,1499,3,3,Life Sciences
+TRN001066,1501,2,4,Life Sciences
+TRN001067,1502,5,4,Medical
+TRN001068,1503,4,3,Medical
+TRN001069,1504,2,2,Medical
+TRN001070,1506,2,3,Life Sciences
+TRN001071,1507,5,3,Life Sciences
+TRN001072,1509,3,2,Medical
+TRN001073,1513,3,1,Life Sciences
+TRN001074,1514,2,1,Life Sciences
+TRN001075,1515,6,5,Life Sciences
+TRN001076,1516,5,3,Medical
+TRN001077,1520,2,4,Medical
+TRN001078,1522,2,4,Technical Degree
+TRN001079,1523,1,3,Life Sciences
+TRN001080,1525,3,3,Life Sciences
+TRN001081,1527,2,3,Life Sciences
+TRN001082,1529,3,3,Life Sciences
+TRN001083,1533,2,1,Life Sciences
+TRN001084,1534,3,4,Life Sciences
+TRN001085,1535,3,3,Technical Degree
+TRN001086,1537,2,3,Life Sciences
+TRN001087,1539,2,5,Medical
+TRN001088,1541,4,2,Technical Degree
+TRN001089,1542,3,3,Medical
+TRN001090,1543,2,3,Medical
+TRN001091,1544,3,1,Other
+TRN001092,1545,2,3,Life Sciences
+TRN001093,1546,3,3,Technical Degree
+TRN001094,1547,3,3,Life Sciences
+TRN001095,1548,5,2,Medical
+TRN001096,1549,3,4,Life Sciences
+TRN001097,1550,2,2,Medical
+TRN001098,1551,3,2,Technical Degree
+TRN001099,1552,2,2,Life Sciences
+TRN001100,1553,4,4,Technical Degree
+TRN001101,1554,5,4,Life Sciences
+TRN001102,1555,2,2,Life Sciences
+TRN001103,1556,3,4,Life Sciences
+TRN001104,1557,2,4,Life Sciences
+TRN001105,1558,2,3,Life Sciences
+TRN001106,1560,6,4,Life Sciences
+TRN001107,1562,4,3,Life Sciences
+TRN001108,1563,2,4,Human Resources
+TRN001109,1564,3,3,Medical
+TRN001110,1568,3,4,Technical Degree
+TRN001111,1569,2,3,Life Sciences
+TRN001112,1572,4,5,Technical Degree
+TRN001113,1573,2,3,Medical
+TRN001114,1574,3,4,Technical Degree
+TRN001115,1576,3,4,Other
+TRN001116,1577,4,4,Medical
+TRN001117,1578,3,5,Marketing
+TRN001118,1580,3,4,Life Sciences
+TRN001119,1581,5,3,Life Sciences
+TRN001120,1582,3,3,Life Sciences
+TRN001121,1583,5,3,Life Sciences
+TRN001122,1585,5,4,Life Sciences
+TRN001123,1586,3,1,Medical
+TRN001124,1587,4,4,Medical
+TRN001125,1588,3,3,Medical
+TRN001126,1590,0,1,Life Sciences
+TRN001127,1591,2,3,Marketing
+TRN001128,1592,2,3,Technical Degree
+TRN001129,1594,3,4,Life Sciences
+TRN001130,1595,2,2,Other
+TRN001131,1596,3,3,Life Sciences
+TRN001132,1597,3,4,Technical Degree
+TRN001133,1598,2,2,Life Sciences
+TRN001134,1599,0,3,Technical Degree
+TRN001135,1601,5,2,Life Sciences
+TRN001136,1602,5,4,Life Sciences
+TRN001137,1604,3,3,Medical
+TRN001138,1605,2,2,Other
+TRN001139,1606,3,5,Medical
+TRN001140,1607,3,4,Other
+TRN001141,1608,4,3,Medical
+TRN001142,1609,3,3,Medical
+TRN001143,1611,3,5,Medical
+TRN001144,1612,2,3,Marketing
+TRN001145,1613,3,4,Other
+TRN001146,1614,2,4,Life Sciences
+TRN001147,1615,3,4,Life Sciences
+TRN001148,1617,3,4,Life Sciences
+TRN001149,1618,3,5,Medical
+TRN001150,1619,3,3,Other
+TRN001151,1621,2,5,Life Sciences
+TRN001152,1622,5,3,Medical
+TRN001153,1623,2,1,Medical
+TRN001154,1624,2,2,Medical
+TRN001155,1625,2,4,Life Sciences
+TRN001156,1627,3,2,Medical
+TRN001157,1628,2,3,Life Sciences
+TRN001158,1630,5,4,Life Sciences
+TRN001159,1631,2,3,Life Sciences
+TRN001160,1633,2,3,Medical
+TRN001161,1635,3,2,Other
+TRN001162,1638,6,2,Medical
+TRN001163,1639,3,3,Medical
+TRN001164,1640,2,3,Medical
+TRN001165,1641,2,3,Life Sciences
+TRN001166,1642,3,5,Human Resources
+TRN001167,1644,3,5,Medical
+TRN001168,1645,2,2,Medical
+TRN001169,1646,2,1,Technical Degree
+TRN001170,1647,0,3,Medical
+TRN001171,1648,0,3,Medical
+TRN001172,1649,3,3,Life Sciences
+TRN001173,1650,2,3,Medical
+TRN001174,1651,6,4,Life Sciences
+TRN001175,1653,6,1,Life Sciences
+TRN001176,1654,3,3,Medical
+TRN001177,1655,2,4,Other
+TRN001178,1656,3,5,Life Sciences
+TRN001179,1657,3,3,Medical
+TRN001180,1658,2,3,Life Sciences
+TRN001181,1659,4,3,Life Sciences
+TRN001182,1661,3,1,Life Sciences
+TRN001183,1662,6,4,Medical
+TRN001184,1664,3,2,Life Sciences
+TRN001185,1665,6,5,Medical
+TRN001186,1666,3,2,Life Sciences
+TRN001187,1667,2,4,Other
+TRN001188,1668,4,3,Life Sciences
+TRN001189,1669,3,3,Medical
+TRN001190,1670,5,4,Medical
+TRN001191,1671,4,3,Medical
+TRN001192,1673,2,4,Life Sciences
+TRN001193,1674,2,3,Medical
+TRN001194,1675,3,3,Medical
+TRN001195,1676,2,4,Life Sciences
+TRN001196,1677,2,3,Life Sciences
+TRN001197,1678,2,2,Life Sciences
+TRN001198,1680,3,1,Life Sciences
+TRN001199,1681,2,3,Life Sciences
+TRN001200,1682,2,4,Life Sciences
+TRN001201,1683,2,3,Life Sciences
+TRN001202,1684,2,1,Medical
+TRN001203,1687,5,2,Medical
+TRN001204,1689,2,4,Medical
+TRN001205,1691,3,2,Medical
+TRN001206,1692,2,4,Life Sciences
+TRN001207,1693,5,3,Medical
+TRN001208,1694,1,3,Technical Degree
+TRN001209,1696,3,2,Medical
+TRN001210,1697,2,4,Medical
+TRN001211,1698,6,3,Medical
+TRN001212,1700,2,4,Medical
+TRN001213,1701,3,3,Life Sciences
+TRN001214,1702,2,3,Life Sciences
+TRN001215,1703,2,3,Life Sciences
+TRN001216,1704,2,4,Medical
+TRN001217,1706,3,3,Medical
+TRN001218,1707,1,3,Medical
+TRN001219,1708,3,3,Marketing
+TRN001220,1709,2,4,Medical
+TRN001221,1710,2,4,Life Sciences
+TRN001222,1712,3,1,Life Sciences
+TRN001223,1714,2,1,Human Resources
+TRN001224,1716,3,3,Life Sciences
+TRN001225,1718,3,4,Medical
+TRN001226,1719,2,2,Technical Degree
+TRN001227,1720,3,3,Life Sciences
+TRN001228,1721,2,4,Life Sciences
+TRN001229,1722,4,3,Human Resources
+TRN001230,1724,3,2,Life Sciences
+TRN001231,1725,2,1,Medical
+TRN001232,1727,3,4,Life Sciences
+TRN001233,1728,3,4,Life Sciences
+TRN001234,1729,2,1,Life Sciences
+TRN001235,1731,3,4,Marketing
+TRN001236,1732,5,3,Life Sciences
+TRN001237,1733,3,5,Marketing
+TRN001238,1734,2,2,Life Sciences
+TRN001239,1735,3,1,Medical
+TRN001240,1736,3,1,Technical Degree
+TRN001241,1737,2,3,Life Sciences
+TRN001242,1739,2,3,Life Sciences
+TRN001243,1740,3,4,Medical
+TRN001244,1744,2,3,Life Sciences
+TRN001245,1745,2,4,Technical Degree
+TRN001246,1746,2,3,Medical
+TRN001247,1747,0,3,Human Resources
+TRN001248,1749,3,3,Technical Degree
+TRN001249,1751,5,3,Medical
+TRN001250,1752,3,3,Marketing
+TRN001251,1753,5,3,Life Sciences
+TRN001252,1754,2,2,Marketing
+TRN001253,1755,3,4,Medical
+TRN001254,1756,2,3,Marketing
+TRN001255,1757,1,4,Marketing
+TRN001256,1758,2,3,Life Sciences
+TRN001257,1760,4,2,Medical
+TRN001258,1761,2,4,Marketing
+TRN001259,1762,2,3,Technical Degree
+TRN001260,1763,3,3,Life Sciences
+TRN001261,1764,3,4,Technical Degree
+TRN001262,1766,2,3,Medical
+TRN001263,1767,4,3,Technical Degree
+TRN001264,1768,6,3,Medical
+TRN001265,1770,2,3,Medical
+TRN001266,1771,2,3,Technical Degree
+TRN001267,1772,2,4,Life Sciences
+TRN001268,1774,3,3,Life Sciences
+TRN001269,1775,2,4,Medical
+TRN001270,1778,5,3,Life Sciences
+TRN001271,1779,3,2,Life Sciences
+TRN001272,1780,3,1,Marketing
+TRN001273,1782,3,2,Other
+TRN001274,1783,6,1,Medical
+TRN001275,1784,3,4,Marketing
+TRN001276,1786,2,3,Technical Degree
+TRN001277,1787,2,2,Marketing
+TRN001278,1789,3,4,Medical
+TRN001279,1790,1,3,Life Sciences
+TRN001280,1792,2,2,Medical
+TRN001281,1794,4,2,Other
+TRN001282,1797,2,3,Life Sciences
+TRN001283,1798,1,4,Life Sciences
+TRN001284,1799,6,3,Life Sciences
+TRN001285,1800,3,1,Medical
+TRN001286,1801,3,2,Life Sciences
+TRN001287,1802,5,2,Life Sciences
+TRN001288,1803,2,3,Medical
+TRN001289,1804,6,2,Medical
+TRN001290,1805,3,3,Human Resources
+TRN001291,1807,3,4,Life Sciences
+TRN001292,1809,4,4,Medical
+TRN001293,1812,6,3,Life Sciences
+TRN001294,1813,2,3,Life Sciences
+TRN001295,1814,3,3,Life Sciences
+TRN001296,1815,3,1,Marketing
+TRN001297,1816,3,3,Medical
+TRN001298,1818,3,2,Medical
+TRN001299,1821,2,2,Medical
+TRN001300,1822,3,3,Life Sciences
+TRN001301,1823,5,2,Technical Degree
+TRN001302,1824,0,3,Medical
+TRN001303,1826,2,4,Medical
+TRN001304,1827,4,3,Life Sciences
+TRN001305,1829,3,3,Life Sciences
+TRN001306,1830,2,4,Medical
+TRN001307,1833,3,4,Marketing
+TRN001308,1834,3,3,Medical
+TRN001309,1835,4,4,Marketing
+TRN001310,1836,4,3,Medical
+TRN001311,1837,3,4,Life Sciences
+TRN001312,1839,4,3,Medical
+TRN001313,1842,4,5,Human Resources
+TRN001314,1844,3,3,Human Resources
+TRN001315,1845,3,4,Life Sciences
+TRN001316,1847,2,4,Other
+TRN001317,1849,5,4,Life Sciences
+TRN001318,1850,3,2,Life Sciences
+TRN001319,1852,3,1,Medical
+TRN001320,1853,2,4,Marketing
+TRN001321,1854,1,4,Technical Degree
+TRN001322,1856,2,4,Life Sciences
+TRN001323,1857,4,2,Life Sciences
+TRN001324,1858,2,2,Life Sciences
+TRN001325,1859,3,1,Life Sciences
+TRN001326,1860,3,3,Life Sciences
+TRN001327,1862,3,4,Marketing
+TRN001328,1863,5,3,Technical Degree
+TRN001329,1864,5,1,Medical
+TRN001330,1865,3,1,Medical
+TRN001331,1866,2,3,Medical
+TRN001332,1867,3,3,Life Sciences
+TRN001333,1868,3,2,Life Sciences
+TRN001334,1869,2,3,Life Sciences
+TRN001335,1870,2,3,Life Sciences
+TRN001336,1871,2,4,Other
+TRN001337,1873,2,4,Technical Degree
+TRN001338,1875,3,3,Medical
+TRN001339,1876,3,3,Medical
+TRN001340,1878,2,1,Life Sciences
+TRN001341,1880,4,4,Technical Degree
+TRN001342,1881,2,3,Life Sciences
+TRN001343,1882,3,3,Life Sciences
+TRN001344,1883,2,3,Life Sciences
+TRN001345,1885,2,4,Medical
+TRN001346,1886,2,2,Other
+TRN001347,1888,2,2,Life Sciences
+TRN001348,1890,2,1,Human Resources
+TRN001349,1892,3,4,Life Sciences
+TRN001350,1893,3,2,Life Sciences
+TRN001351,1898,5,2,Medical
+TRN001352,1900,3,3,Medical
+TRN001353,1903,5,4,Life Sciences
+TRN001354,1905,2,4,Technical Degree
+TRN001355,1907,3,2,Life Sciences
+TRN001356,1908,1,2,Marketing
+TRN001357,1909,3,3,Marketing
+TRN001358,1911,3,3,Medical
+TRN001359,1912,2,2,Medical
+TRN001360,1915,3,1,Medical
+TRN001361,1916,0,3,Medical
+TRN001362,1918,3,3,Other
+TRN001363,1922,3,4,Medical
+TRN001364,1924,2,4,Marketing
+TRN001365,1927,2,2,Life Sciences
+TRN001366,1928,3,3,Technical Degree
+TRN001367,1929,1,4,Life Sciences
+TRN001368,1931,3,4,Technical Degree
+TRN001369,1932,3,4,Other
+TRN001370,1933,0,2,Marketing
+TRN001371,1934,4,4,Technical Degree
+TRN001372,1935,3,5,Marketing
+TRN001373,1936,3,2,Medical
+TRN001374,1937,3,3,Medical
+TRN001375,1938,2,3,Life Sciences
+TRN001376,1939,2,2,Life Sciences
+TRN001377,1940,0,2,Life Sciences
+TRN001378,1941,3,1,Life Sciences
+TRN001379,1943,4,4,Marketing
+TRN001380,1944,2,3,Human Resources
+TRN001381,1945,2,4,Medical
+TRN001382,1947,3,3,Medical
+TRN001383,1948,3,2,Medical
+TRN001384,1949,3,4,Life Sciences
+TRN001385,1950,3,3,Marketing
+TRN001386,1951,2,4,Medical
+TRN001387,1952,6,3,Medical
+TRN001388,1954,5,3,Life Sciences
+TRN001389,1955,6,4,Medical
+TRN001390,1956,6,3,Life Sciences
+TRN001391,1960,2,3,Technical Degree
+TRN001392,1961,3,3,Life Sciences
+TRN001393,1962,2,4,Life Sciences
+TRN001394,1965,5,3,Marketing
+TRN001395,1966,1,4,Life Sciences
+TRN001396,1967,4,4,Marketing
+TRN001397,1968,2,4,Life Sciences
+TRN001398,1969,6,2,Life Sciences
+TRN001399,1970,2,2,Life Sciences
+TRN001400,1971,1,3,Life Sciences
+TRN001401,1972,2,4,Other
+TRN001402,1973,0,4,Human Resources
+TRN001403,1974,4,1,Medical
+TRN001404,1975,3,4,Marketing
+TRN001405,1976,2,2,Life Sciences
+TRN001406,1979,2,3,Medical
+TRN001407,1980,3,3,Medical
+TRN001408,1981,2,2,Life Sciences
+TRN001409,1982,6,2,Other
+TRN001410,1985,2,3,Technical Degree
+TRN001411,1986,4,2,Marketing
+TRN001412,1987,3,3,Human Resources
+TRN001413,1989,6,2,Medical
+TRN001414,1992,2,1,Other
+TRN001415,1993,3,3,Medical
+TRN001416,1994,2,2,Medical
+TRN001417,1995,3,4,Life Sciences
+TRN001418,1996,1,2,Life Sciences
+TRN001419,1997,1,4,Life Sciences
+TRN001420,1998,3,4,Life Sciences
+TRN001421,1999,3,3,Life Sciences
+TRN001422,2000,3,1,Medical
+TRN001423,2003,3,4,Medical
+TRN001424,2007,2,2,Life Sciences
+TRN001425,2008,5,4,Medical
+TRN001426,2009,6,2,Medical
+TRN001427,2010,3,4,Life Sciences
+TRN001428,2012,3,4,Life Sciences
+TRN001429,2013,2,4,Medical
+TRN001430,2014,2,1,Life Sciences
+TRN001431,2015,3,3,Medical
+TRN001432,2016,3,4,Marketing
+TRN001433,2017,2,3,Life Sciences
+TRN001434,2018,3,2,Other
+TRN001435,2019,3,4,Life Sciences
+TRN001436,2020,2,3,Medical
+TRN001437,2021,6,1,Medical
+TRN001438,2022,3,3,Life Sciences
+TRN001439,2023,3,3,Marketing
+TRN001440,2024,2,3,Medical
+TRN001441,2025,3,2,Life Sciences
+TRN001442,2026,2,4,Life Sciences
+TRN001443,2027,3,4,Medical
+TRN001444,2031,2,3,Life Sciences
+TRN001445,2032,4,2,Technical Degree
+TRN001446,2034,3,4,Life Sciences
+TRN001447,2035,2,3,Marketing
+TRN001448,2036,4,4,Marketing
+TRN001449,2037,5,3,Life Sciences
+TRN001450,2038,4,3,Technical Degree
+TRN001451,2040,2,4,Life Sciences
+TRN001452,2041,1,2,Life Sciences
+TRN001453,2044,3,4,Life Sciences
+TRN001454,2045,2,4,Marketing
+TRN001455,2046,3,3,Life Sciences
+TRN001456,2048,2,4,Life Sciences
+TRN001457,2049,2,4,Life Sciences
+TRN001458,2051,2,4,Medical
+TRN001459,2052,5,4,Life Sciences
+TRN001460,2053,2,2,Other
+TRN001461,2054,3,4,Medical
+TRN001462,2055,3,3,Marketing
+TRN001463,2056,2,1,Marketing
+TRN001464,2057,2,3,Medical
+TRN001465,2060,2,3,Other
+TRN001466,2061,3,2,Medical
+TRN001467,2062,5,1,Medical
+TRN001468,2064,0,3,Life Sciences
+TRN001469,2065,3,3,Medical
+TRN001470,2068,3,3,Medical

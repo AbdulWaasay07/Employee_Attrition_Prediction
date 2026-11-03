@@ -3,7 +3,6 @@ import numpy as np
 from sqlalchemy.orm import Session
 from app.db import models
 from typing import Dict, Any
-import math
 import uuid
 
 class DataCleanerService:
@@ -12,17 +11,17 @@ class DataCleanerService:
         
     def _get_expected_columns(self, dataset_type: str) -> list:
         if dataset_type == "employees":
-            return ["employee_id", "name", "email", "department", "job_role", "hire_date", "location", "manager_id"]
+            return ["EmployeeNumber", "Age", "Gender", "MaritalStatus", "Department", "JobRole", "Over18", "EmployeeCount", "Attrition"]
         elif dataset_type == "compensation":
-            return ["comp_id", "employee_id", "salary", "bonus", "stock_options", "effective_date"]
+            return ["comp_id", "EmployeeNumber", "MonthlyIncome", "DailyRate", "HourlyRate", "MonthlyRate", "PercentSalaryHike", "StockOptionLevel"]
         elif dataset_type == "performance":
-            return ["review_id", "employee_id", "review_date", "rating", "promotion_given", "manager_feedback_score"]
+            return ["review_id", "EmployeeNumber", "JobLevel", "JobInvolvement", "PerformanceRating", "TotalWorkingYears", "YearsAtCompany", "YearsInCurrentRole", "YearsSinceLastPromotion", "YearsWithCurrManager", "NumCompaniesWorked"]
         elif dataset_type == "workload":
-            return ["workload_id", "employee_id", "log_date", "weekly_hours", "overtime_hours", "sick_leaves_taken", "remote_days"]
+            return ["workload_id", "EmployeeNumber", "BusinessTravel", "DistanceFromHome", "StandardHours", "OverTime", "WorkLifeBalance"]
         elif dataset_type == "hr_tickets":
-            return ["ticket_id", "employee_id", "issue_date", "resolution_date", "category", "severity", "status", "satisfaction_score"]
+            return ["ticket_id", "EmployeeNumber", "EnvironmentSatisfaction", "JobSatisfaction", "RelationshipSatisfaction", "EmployeeFeedback"]
         elif dataset_type == "training":
-            return ["event_id", "employee_id", "training_name", "event_date", "completed", "score"]
+            return ["event_id", "EmployeeNumber", "TrainingTimesLastYear", "Education", "EducationField"]
         return []
 
     def process_file_in_chunks(self, file_path: str, dataset_type: str, column_mapping: Dict[str, str] = None) -> Dict[str, Any]:
@@ -52,6 +51,7 @@ class DataCleanerService:
             
         target_model = model_mapping[dataset_type]
         valid_model_columns = {c.name for c in target_model.__table__.columns}
+        valid_model_columns_lower = {c.name.lower(): c.name for c in target_model.__table__.columns}
 
         # Read CSV in chunks
         try:
@@ -59,15 +59,32 @@ class DataCleanerService:
                 for chunk_index, chunk in enumerate(reader):
                     total_rows += len(chunk)
                     
-                    # 1. Standardize column names first
-                    chunk.columns = chunk.columns.str.lower().str.strip()
+                    # 1. Standardize column names mapping
+                    col_map = {}
+                    for col in chunk.columns:
+                        clean_col = str(col).strip()
+                        lower_col = clean_col.lower()
+                        # Map employee_id to EmployeeNumber
+                        if lower_col in ["employee_id", "employeeid", "emp_id", "id"]:
+                            col_map[col] = "EmployeeNumber"
+                        elif lower_col in valid_model_columns_lower:
+                            col_map[col] = valid_model_columns_lower[lower_col]
+                        else:
+                            col_map[col] = clean_col
+                    chunk = chunk.rename(columns=col_map)
                     
-                    # 1.5 Dynamic Column Mapping
+                    # 1.5 Explicit Custom Column Mapping if provided
                     if column_mapping:
-                        clean_mapping = {str(k).lower().strip(): str(v).lower().strip() for k, v in column_mapping.items()}
+                        clean_mapping = {}
+                        for k, v in column_mapping.items():
+                            tgt = str(v).strip()
+                            if tgt.lower() in valid_model_columns_lower:
+                                clean_mapping[str(k).strip()] = valid_model_columns_lower[tgt.lower()]
+                            else:
+                                clean_mapping[str(k).strip()] = tgt
                         chunk = chunk.rename(columns=clean_mapping)
                         
-                    # 2. Domain-specific cleaning
+                    # 2. Domain-specific cleaning for IBM schemas
                     if dataset_type == "employees":
                         chunk = self._clean_employees(chunk)
                     elif dataset_type == "compensation":
@@ -81,10 +98,9 @@ class DataCleanerService:
                     elif dataset_type == "training":
                         chunk = self._clean_training(chunk)
                     
-                    # 3. Advanced Generic Cleaning (Outliers, Imputation, Text Encoding, Duplicates)
+                    # 3. Advanced Generic Cleaning
                     chunk = self._generic_cleaning(chunk)
                     
-                    # Count NaNs for health score before final dict mapping
                     imputed_cells += int(chunk.isnull().sum().sum())
                     
                     # 4. Convert DataFrame to List of Dicts for SQLAlchemy, filtering to target model columns only
@@ -121,7 +137,6 @@ class DataCleanerService:
                         inserted += len(records)
                     except Exception as e:
                         self.db.rollback()
-                        # Fallback to row-by-row session.merge for upserting
                         row_inserted = 0
                         row_rejected = 0
                         for idx, rec in enumerate(records):
@@ -138,7 +153,7 @@ class DataCleanerService:
                         rejected += row_rejected
                         
         except pd.errors.EmptyDataError:
-            pass # Handle empty file
+            pass
 
         # Calculate Health Score
         if total_rows > 0:
@@ -158,7 +173,6 @@ class DataCleanerService:
         }
 
     def _generic_cleaning(self, df: pd.DataFrame) -> pd.DataFrame:
-        # Drop exact duplicates
         df = df.drop_duplicates()
         
         # Categorical Encoding (strip whitespace)
@@ -166,43 +180,41 @@ class DataCleanerService:
             mask = df[col].notna()
             df.loc[mask, col] = df.loc[mask, col].astype(str).str.strip()
             
-        # Numerical Imputation (Median) & Winsorization (99th percentile capping)
+        # Numerical Imputation (Median)
         for col in df.select_dtypes(include=['number']).columns:
-            if 'id' in col.lower():
+            if 'number' in col.lower() or 'id' in col.lower():
                 continue
             median_val = df[col].median()
             if pd.isna(median_val): 
                 median_val = 0
             df[col] = df[col].fillna(median_val)
-            
-            # Winsorization (Cap at 99th percentile)
-            upper_limit = df[col].quantile(0.99)
-            if not pd.isna(upper_limit) and upper_limit > 0:
-                df[col] = df[col].clip(upper=upper_limit)
                 
         return df
 
     def _clean_employees(self, df: pd.DataFrame) -> pd.DataFrame:
-        # Case-strip department and job_role
-        if 'department' in df.columns:
-            df['department'] = df['department'].astype(str).str.strip().str.title().replace({'Nan': 'Unknown', 'None': 'Unknown', '': 'Unknown'})
-        if 'job_role' in df.columns:
-            df['job_role'] = df['job_role'].astype(str).str.strip().str.title().replace({'Nan': 'Unknown', 'None': 'Unknown', '': 'Unknown'})
-        
-        # Fill missing location & name
-        if 'location' in df.columns:
-            df['location'] = df['location'].fillna("Unknown")
-        if 'name' in df.columns:
-            df['name'] = df['name'].fillna("Unknown")
-            
-        # Standardize hire_date
-        if 'hire_date' in df.columns:
-            df['hire_date'] = pd.to_datetime(df['hire_date'], errors='coerce')
-            
-        subset_drop = [col for col in ['hire_date', 'email'] if col in df.columns]
-        if subset_drop:
-            df = df.dropna(subset=subset_drop)
-            
+        if 'EmployeeNumber' not in df.columns or df['EmployeeNumber'].isnull().all():
+            df['EmployeeNumber'] = [f"EMP{i+1:05d}" for i in range(len(df))]
+        else:
+            df['EmployeeNumber'] = df['EmployeeNumber'].astype(str).str.strip()
+
+        if 'Age' in df.columns:
+            df['Age'] = pd.to_numeric(df['Age'], errors='coerce').fillna(35).astype(int)
+
+        if 'Department' in df.columns:
+            df['Department'] = df['Department'].astype(str).str.strip().replace({'Nan': 'Research & Development', '': 'Research & Development'})
+
+        if 'JobRole' in df.columns:
+            df['JobRole'] = df['JobRole'].astype(str).str.strip().replace({'Nan': 'Research Scientist', '': 'Research Scientist'})
+
+        if 'Attrition' in df.columns:
+            df['Attrition'] = df['Attrition'].astype(str).str.strip().str.title().replace({'0': 'No', '1': 'Yes', 'False': 'No', 'True': 'Yes'})
+
+        if 'Gender' in df.columns:
+            df['Gender'] = df['Gender'].astype(str).str.strip().str.title()
+
+        if 'MaritalStatus' in df.columns:
+            df['MaritalStatus'] = df['MaritalStatus'].astype(str).str.strip().str.title()
+
         return df
 
     def _clean_compensation(self, df: pd.DataFrame) -> pd.DataFrame:
@@ -213,22 +225,15 @@ class DataCleanerService:
             if mask.any():
                 df.loc[mask, 'comp_id'] = [str(uuid.uuid4()) for _ in range(mask.sum())]
 
-        # Strip currency symbols ($) and commas, cast salary to float
-        for col in ['salary', 'bonus', 'stock_options']:
-            if col in df.columns:
-                if df[col].dtype == 'O':
-                    df[col] = df[col].astype(str).replace(r'[^\d\.-]', '', regex=True).replace('', '0').astype(float)
-                else:
-                    df[col] = pd.to_numeric(df[col], errors='coerce').fillna(0)
-                    
-        # Winsorize salary outliers (>99th percentile)
-        if 'salary' in df.columns and len(df) > 0:
-            upper_limit = df['salary'].quantile(0.99)
-            if not pd.isna(upper_limit) and upper_limit > 0:
-                df['salary'] = df['salary'].clip(upper=upper_limit)
+        if 'EmployeeNumber' in df.columns:
+            df['EmployeeNumber'] = df['EmployeeNumber'].astype(str).str.strip()
 
-        if 'effective_date' in df.columns:
-            df['effective_date'] = pd.to_datetime(df['effective_date'], errors='coerce')
+        for col in ['MonthlyIncome', 'DailyRate', 'HourlyRate', 'MonthlyRate', 'PercentSalaryHike']:
+            if col in df.columns:
+                df[col] = pd.to_numeric(df[col], errors='coerce').fillna(0).astype(float)
+
+        if 'StockOptionLevel' in df.columns:
+            df['StockOptionLevel'] = pd.to_numeric(df['StockOptionLevel'], errors='coerce').fillna(0).astype(int)
 
         return df
 
@@ -240,20 +245,14 @@ class DataCleanerService:
             if mask.any():
                 df.loc[mask, 'review_id'] = [str(uuid.uuid4()) for _ in range(mask.sum())]
 
-        # Clamp ratings strictly between 1 and 5
-        if 'rating' in df.columns:
-            df['rating'] = pd.to_numeric(df['rating'], errors='coerce').fillna(3)
-            df['rating'] = df['rating'].clip(lower=1, upper=5).astype(int)
+        if 'EmployeeNumber' in df.columns:
+            df['EmployeeNumber'] = df['EmployeeNumber'].astype(str).str.strip()
 
-        # Coerce promotion_given to boolean
-        if 'promotion_given' in df.columns:
-            if df['promotion_given'].dtype == 'O':
-                df['promotion_given'] = df['promotion_given'].astype(str).str.lower().isin(['true', '1', 'yes', 't'])
-            else:
-                df['promotion_given'] = df['promotion_given'].fillna(False).astype(bool)
-
-        if 'review_date' in df.columns:
-            df['review_date'] = pd.to_datetime(df['review_date'], errors='coerce')
+        for col in ['JobLevel', 'JobInvolvement', 'PerformanceRating', 'TotalWorkingYears', 
+                    'YearsAtCompany', 'YearsInCurrentRole', 'YearsSinceLastPromotion', 
+                    'YearsWithCurrManager', 'NumCompaniesWorked']:
+            if col in df.columns:
+                df[col] = pd.to_numeric(df[col], errors='coerce').fillna(1).astype(int)
 
         return df
 
@@ -265,20 +264,20 @@ class DataCleanerService:
             if mask.any():
                 df.loc[mask, 'workload_id'] = [str(uuid.uuid4()) for _ in range(mask.sum())]
 
-        # Fix impossible negative overtime hours (reset <0 to 0)
-        if 'overtime_hours' in df.columns:
-            df['overtime_hours'] = pd.to_numeric(df['overtime_hours'], errors='coerce').fillna(0)
-            df['overtime_hours'] = df['overtime_hours'].clip(lower=0)
+        if 'EmployeeNumber' in df.columns:
+            df['EmployeeNumber'] = df['EmployeeNumber'].astype(str).str.strip()
 
-        # Impute missing weekly hours with median
-        if 'weekly_hours' in df.columns:
-            df['weekly_hours'] = pd.to_numeric(df['weekly_hours'], errors='coerce')
-            med_hrs = df['weekly_hours'].median()
-            if pd.isna(med_hrs): med_hrs = 40.0
-            df['weekly_hours'] = df['weekly_hours'].fillna(med_hrs)
+        if 'DistanceFromHome' in df.columns:
+            df['DistanceFromHome'] = pd.to_numeric(df['DistanceFromHome'], errors='coerce').fillna(5).astype(int)
 
-        if 'log_date' in df.columns:
-            df['log_date'] = pd.to_datetime(df['log_date'], errors='coerce')
+        if 'StandardHours' in df.columns:
+            df['StandardHours'] = pd.to_numeric(df['StandardHours'], errors='coerce').fillna(80).astype(int)
+
+        if 'WorkLifeBalance' in df.columns:
+            df['WorkLifeBalance'] = pd.to_numeric(df['WorkLifeBalance'], errors='coerce').fillna(3).astype(int)
+
+        if 'OverTime' in df.columns:
+            df['OverTime'] = df['OverTime'].astype(str).str.strip().str.title().replace({'1': 'Yes', '0': 'No', 'True': 'Yes', 'False': 'No'})
 
         return df
 
@@ -290,16 +289,15 @@ class DataCleanerService:
             if mask.any():
                 df.loc[mask, 'ticket_id'] = [str(uuid.uuid4()) for _ in range(mask.sum())]
 
-        # Handle NaT missing resolution dates
-        if 'issue_date' in df.columns:
-            df['issue_date'] = pd.to_datetime(df['issue_date'], errors='coerce')
-        if 'resolution_date' in df.columns:
-            df['resolution_date'] = pd.to_datetime(df['resolution_date'], errors='coerce')
+        if 'EmployeeNumber' in df.columns:
+            df['EmployeeNumber'] = df['EmployeeNumber'].astype(str).str.strip()
 
-        # Normalize severity strings (Low, Medium, High)
-        if 'severity' in df.columns:
-            df['severity'] = df['severity'].astype(str).str.strip().str.title()
-            df['severity'] = df['severity'].replace({'Nan': 'Medium', 'None': 'Medium', '': 'Medium'})
+        for col in ['EnvironmentSatisfaction', 'JobSatisfaction', 'RelationshipSatisfaction']:
+            if col in df.columns:
+                df[col] = pd.to_numeric(df[col], errors='coerce').fillna(3).clip(1, 4).astype(int)
+
+        if 'EmployeeFeedback' in df.columns:
+            df['EmployeeFeedback'] = df['EmployeeFeedback'].fillna("").astype(str)
 
         return df
 
@@ -311,14 +309,16 @@ class DataCleanerService:
             if mask.any():
                 df.loc[mask, 'event_id'] = [str(uuid.uuid4()) for _ in range(mask.sum())]
 
-        # Coerce completion status to boolean
-        if 'completed' in df.columns:
-            if df['completed'].dtype == 'O':
-                df['completed'] = df['completed'].astype(str).str.lower().isin(['true', '1', 'yes', 't', 'completed'])
-            else:
-                df['completed'] = df['completed'].fillna(False).astype(bool)
+        if 'EmployeeNumber' in df.columns:
+            df['EmployeeNumber'] = df['EmployeeNumber'].astype(str).str.strip()
 
-        if 'event_date' in df.columns:
-            df['event_date'] = pd.to_datetime(df['event_date'], errors='coerce')
+        if 'TrainingTimesLastYear' in df.columns:
+            df['TrainingTimesLastYear'] = pd.to_numeric(df['TrainingTimesLastYear'], errors='coerce').fillna(2).astype(int)
+
+        if 'Education' in df.columns:
+            df['Education'] = pd.to_numeric(df['Education'], errors='coerce').fillna(3).astype(int)
+
+        if 'EducationField' in df.columns:
+            df['EducationField'] = df['EducationField'].astype(str).str.strip()
 
         return df
