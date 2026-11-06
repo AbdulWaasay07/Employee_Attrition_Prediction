@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Brain, RefreshCw, Activity, Users, Target, ShieldAlert, UserCheck, DollarSign, Clock, Award, CheckCircle2, TrendingUp, MessageSquare, Sparkles, AlertCircle, ChevronDown, ChevronUp, Sliders, BarChart3, ArrowUpRight, ArrowDownRight, HelpCircle } from 'lucide-react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { Brain, RefreshCw, Activity, Users, Target, ShieldAlert, UserCheck, DollarSign, Clock, Award, CheckCircle2, TrendingUp, MessageSquare, Sparkles, AlertCircle, ChevronDown, ChevronUp, Sliders, BarChart3, ArrowUpRight, ArrowDownRight, HelpCircle, Search, X } from 'lucide-react';
 import './App.css';
 
 const MLDashboard = () => {
@@ -7,6 +7,7 @@ const MLDashboard = () => {
   const [statusMsg, setStatusMsg] = useState("");
   const [employees, setEmployees] = useState([]);
   const [selectedEmployee, setSelectedEmployee] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
   const [recommendations, setRecommendations] = useState(null);
   const [metrics, setMetrics] = useState(null);
   const [globalShap, setGlobalShap] = useState(null);
@@ -34,11 +35,28 @@ const MLDashboard = () => {
     try {
       const res = await fetch('http://localhost:8000/api/models/employees');
       const data = await res.json();
-      setEmployees(data.employees || data.customers || []);
+      const rawList = data.employees || data.customers || [];
+      // Naturally sort employee IDs numerically (e.g., 1, 2, 10 instead of 1, 10, 2)
+      const sorted = [...rawList].sort((a, b) => {
+        const numA = parseInt(String(a).replace(/\D/g, ''), 10);
+        const numB = parseInt(String(b).replace(/\D/g, ''), 10);
+        if (!isNaN(numA) && !isNaN(numB)) {
+          return numA - numB;
+        }
+        return String(a).localeCompare(String(b), undefined, { numeric: true });
+      });
+      setEmployees(sorted);
     } catch (err) {
       console.error("Failed to fetch employees:", err);
     }
   };
+
+  // Filter sorted employees according to search query
+  const filteredEmployees = useMemo(() => {
+    if (!searchQuery.trim()) return employees;
+    const q = searchQuery.toLowerCase().trim();
+    return employees.filter(e => String(e).toLowerCase().includes(q));
+  }, [employees, searchQuery]);
 
   const fetchMetrics = async () => {
     try {
@@ -404,17 +422,83 @@ const MLDashboard = () => {
       <div className="ml-insights-panel">
         <h3>2. Employee Intelligence & Retention Card</h3>
         
-        <div className="employee-selector">
-          <label>Select Employee Profile:</label>
-          <select 
-            value={selectedEmployee} 
-            onChange={(e) => handleFetchRecommendations(e.target.value)}
-          >
-            <option value="">-- Choose an Employee --</option>
-            {employees.map(e => (
-              <option key={e} value={e}>{e.toUpperCase()}</option>
-            ))}
-          </select>
+        <div className="employee-selector" style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', maxWidth: '620px', marginTop: '0.5rem' }}>
+          <label style={{ fontWeight: '600', color: '#374151', fontSize: '0.9rem' }}>
+            Select Employee Profile:
+          </label>
+          
+          <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
+            {/* Quick Search Input */}
+            <div style={{ position: 'relative', flex: '1', minWidth: '220px' }}>
+              <Search size={16} color="#6B7280" style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }} />
+              <input
+                type="text"
+                placeholder="Search Emp ID (e.g. 1039)..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                style={{
+                  width: '100%',
+                  padding: '0.55rem 2rem 0.55rem 2.1rem',
+                  border: '1px solid #D1D5DB',
+                  borderRadius: '6px',
+                  fontSize: '0.875rem',
+                  outline: 'none',
+                  background: '#FFFFFF'
+                }}
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  style={{
+                    position: 'absolute',
+                    right: '8px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    background: 'none',
+                    border: 'none',
+                    cursor: 'pointer',
+                    padding: '2px',
+                    color: '#9CA3AF'
+                  }}
+                  title="Clear search"
+                >
+                  <X size={14} />
+                </button>
+              )}
+            </div>
+
+            {/* Sorted & Filtered Dropdown */}
+            <select 
+              value={selectedEmployee} 
+              onChange={(e) => handleFetchRecommendations(e.target.value)}
+              style={{
+                flex: '1',
+                minWidth: '220px',
+                padding: '0.55rem 0.75rem',
+                border: '1px solid #D1D5DB',
+                borderRadius: '6px',
+                fontSize: '0.875rem',
+                background: '#FFFFFF',
+                cursor: 'pointer'
+              }}
+            >
+              <option value="">
+                {searchQuery ? `-- Found ${filteredEmployees.length} Matches --` : `-- Choose an Employee (${employees.length} Total) --`}
+              </option>
+              {filteredEmployees.map(e => (
+                <option key={e} value={e}>
+                  Employee #{String(e).toUpperCase()}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {searchQuery && filteredEmployees.length === 0 && (
+            <span style={{ fontSize: '0.8rem', color: '#DC2626' }}>
+              No employee profile matching "{searchQuery}"
+            </span>
+          )}
         </div>
 
         {recommendations && (
